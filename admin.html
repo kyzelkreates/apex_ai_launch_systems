@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="theme-color" content="#020204"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Admin Portal — Apex AI Launch Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    body { background: var(--dark); }
+    .tab-panel { display: none !important; }
+    .tab-panel.active { display: block !important; }
+    .ag2 { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-bottom:1.25rem; }
+    .ag3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.25rem; margin-bottom:1.25rem; }
+    .ag4 { display:grid; grid-template-columns:repeat(4,1fr); gap:1.25rem; margin-bottom:1.25rem; }
+    .pipeline-row { display:flex; align-items:center; gap:1rem; padding:.9rem 1rem; background:var(--glass); border:1px solid var(--border-subtle); border-radius:10px; margin-bottom:.65rem; transition:border-color .2s; }
+    .pipeline-row:hover { border-color:var(--border); }
+    .pipeline-company { font-weight:600; font-size:.88rem; flex:1; }
+    .pipeline-industry { font-size:.72rem; color:var(--text-dimmer); }
+    .pipeline-value { font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--gold); }
+    .tb-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.25rem 0; }
+    .tb-preview { background:var(--dark3); border:1px solid var(--border-subtle); border-radius:10px; padding:1.25rem; font-family:monospace; font-size:.8rem; color:var(--text-dim); line-height:2; white-space:pre-wrap; }
+    .tb-trigger-row { display:flex; align-items:center; gap:.75rem; font-size:.875rem; color:var(--text-dim); padding:.65rem 0; border-bottom:1px solid var(--border-subtle); }
+    .tb-trigger-row:last-child { border:none; }
+    .tb-trigger-row input[type=checkbox] { accent-color:var(--gold); width:15px; height:15px; cursor:pointer; flex-shrink:0; }
+    .act-row { display:flex; align-items:center; gap:.9rem; padding:.85rem 0; border-bottom:1px solid var(--border-subtle); }
+    .act-row:last-child { border:none; }
+    .act-icon { width:34px; height:34px; border-radius:8px; background:var(--glass-gold); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:.9rem; flex-shrink:0; }
+    .act-title { font-size:.875rem; font-weight:600; color:var(--text); }
+    .act-sub { font-size:.72rem; color:var(--text-dimmer); margin-top:1px; }
+    .act-time { font-size:.7rem; color:var(--text-dimmer); margin-left:auto; white-space:nowrap; }
+    .lead-modal-overlay { position:fixed; inset:0; z-index:500; background:rgba(0,0,0,.75); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; padding:1rem; }
+    .lead-modal-overlay.open { display:flex; }
+    .lead-modal { background:var(--dark2); border:1px solid var(--border); border-radius:18px; width:100%; max-width:640px; max-height:88vh; overflow-y:auto; padding:2rem; }
+    .lead-modal-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.5rem; gap:1rem; }
+    .lead-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .detail-item label { font-size:.7rem; color:var(--text-dimmer); letter-spacing:.08em; text-transform:uppercase; display:block; margin-bottom:.3rem; }
+    .detail-item span { font-size:.9rem; color:var(--text); font-weight:500; }
+    .detail-item.full { grid-column:1/-1; }
+    .detail-box { background:var(--glass); border:1px solid var(--border-subtle); border-radius:10px; padding:1rem; margin-top:.3rem; font-size:.875rem; line-height:1.75; white-space:pre-wrap; color:var(--text-dim); }
+    .settings-section { background:var(--dark3); border:1px solid var(--border-subtle); border-radius:14px; padding:1.75rem; margin-bottom:1.5rem; }
+    .settings-section h4 { margin-bottom:1.25rem; font-size:1rem; padding-bottom:.75rem; border-bottom:1px solid var(--border-subtle); }
+    .sms-log-item { background:var(--glass); border:1px solid var(--border-subtle); border-radius:10px; padding:.85rem 1rem; margin-bottom:.65rem; display:flex; align-items:flex-start; gap:1rem; }
+    .sms-log-status { font-size:.65rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:100px; flex-shrink:0; margin-top:2px; }
+    .sms-log-status.sent { background:rgba(61,214,140,.12); color:var(--success); }
+    .sms-log-status.failed { background:rgba(255,77,109,.12); color:var(--danger); }
+    .sms-log-msg { font-size:.8rem; color:var(--text-dim); flex:1; }
+    .sms-log-time { font-size:.7rem; color:var(--text-dimmer); flex-shrink:0; }
+    .empty-state { text-align:center; padding:3rem 1.5rem; color:var(--text-dimmer); }
+    .empty-state-icon { font-size:2.5rem; margin-bottom:1rem; opacity:.5; }
+    .empty-state p { font-size:.875rem; margin-bottom:1.5rem; }
+    .loading-row { text-align:center; padding:2rem; color:var(--text-dimmer); font-size:.875rem; }
+    @media(max-width:1024px) { .ag4{grid-template-columns:1fr 1fr} .ag3{grid-template-columns:1fr 1fr} .ag2{grid-template-columns:1fr} .tb-grid{grid-template-columns:1fr} .lead-detail-grid{grid-template-columns:1fr} }
+    @media(max-width:599px) { .admin-main{padding:1rem} .ag4{grid-template-columns:1fr 1fr;gap:.75rem} .ag3{grid-template-columns:1fr} .kpi-card-val{font-size:1.6rem} .leads-table{font-size:.78rem} .leads-table th,.leads-table td{padding:.5rem .4rem} .admin-topbar{flex-wrap:wrap;gap:.65rem} .tb-grid{grid-template-columns:1fr} }
+  </style>
+</head>
+<body style="visibility:hidden">
+
+<!-- DETAIL MODAL -->
+<div class="lead-modal-overlay" id="leadModal">
+  <div class="lead-modal">
+    <div class="lead-modal-header">
+      <div>
+        <h3 id="leadModalTitle" style="margin-bottom:.3rem">Details</h3>
+        <div id="leadModalBadge"></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="closeLead()" style="flex-shrink:0">✕ Close</button>
+    </div>
+    <div id="leadModalBody"></div>
+  </div>
+</div>
+
+<div class="admin-layout">
+
+  <!-- ══ SIDEBAR ══ -->
+  <div class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-logo">
+      <a href="index.html" class="nav-logo" style="text-decoration:none">
+        <div class="logo-mark" style="width:30px;height:30px;font-size:.85rem">A</div>
+        <span class="logo-apex" style="font-size:1rem">APEX AI</span><span class="logo-launch" style="font-size:1rem">LAUNCH</span>
+      </a>
+      <div style="font-size:.62rem;color:var(--text-dimmer);margin-top:.4rem;letter-spacing:.12em;text-transform:uppercase">Admin Portal</div>
+    </div>
+    <nav class="admin-nav">
+      <div class="admin-nav-section">Dashboard</div>
+      <div class="admin-nav-item act" data-tab="overview"><span class="admin-nav-icon">📊</span> Overview</div>
+      <div class="admin-nav-item" data-tab="leads"><span class="admin-nav-icon">👥</span> Leads <span class="admin-nav-badge" id="nb-leads">—</span></div>
+      <div class="admin-nav-item" data-tab="onboarding"><span class="admin-nav-icon">🎯</span> Onboarding <span class="admin-nav-badge" id="nb-ob">—</span></div>
+      <div class="admin-nav-item" data-tab="pipeline"><span class="admin-nav-icon">📈</span> Pipeline</div>
+      <div class="admin-nav-section">Analytics</div>
+      <div class="admin-nav-item" data-tab="analytics"><span class="admin-nav-icon">📉</span> Revenue</div>
+      <div class="admin-nav-item" data-tab="investor"><span class="admin-nav-icon">💰</span> Investor View</div>
+      <div class="admin-nav-section">System</div>
+      <div class="admin-nav-item" data-tab="textbee"><span class="admin-nav-icon">📱</span> TextBee SMS</div>
+      <div class="admin-nav-item" data-tab="smslog"><span class="admin-nav-icon">📋</span> SMS Log</div>
+      <div class="admin-nav-item" data-tab="settings"><span class="admin-nav-icon">⚙️</span> Settings</div>
+      <div class="admin-nav-section">Site</div>
+      <a href="index.html" class="admin-nav-item"><span class="admin-nav-icon">🌐</span> View Website</a>
+      <a href="dashboard.html" class="admin-nav-item"><span class="admin-nav-icon">🖥️</span> Client Portal</a>
+      <div class="admin-nav-item" onclick="logout()" style="color:var(--danger);margin-top:.5rem"><span class="admin-nav-icon">🚪</span> Log Out</div>
+    </nav>
+  </div>
+
+  <!-- ══ MAIN ══ -->
+  <div class="admin-main" id="adminMain">
+
+    <div class="admin-topbar">
+      <div>
+        <div class="admin-page-title" id="pageTitle">Overview</div>
+        <div style="font-size:.75rem;color:var(--text-dimmer)" id="adminWelcome">Loading...</div>
+      </div>
+      <div class="admin-topbar-actions">
+        <div id="tbLiveStatus" style="display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--text-dimmer)">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--danger)" id="tbNavDot"></div>SMS Off
+        </div>
+        <div id="sbStatus" style="display:flex;align-items:center;gap:5px;font-size:.72rem;color:var(--text-dimmer)">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--gold)" id="sbDot"></div>Supabase
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="refreshAll()">↻ Refresh</button>
+        <a href="contact.html" class="btn btn-gold btn-sm">+ New Lead</a>
+        <div class="admin-avatar" id="adminInitials">AL</div>
+      </div>
+    </div>
+
+    <!-- ════ OVERVIEW ════ -->
+    <div class="tab-panel active" id="tab-overview">
+      <div class="ag4">
+        <div class="kpi-card"><div class="kpi-card-icon">👥</div><div class="kpi-card-label">Total Leads</div><div class="kpi-card-val" id="kpi-leads">—</div><div class="kpi-card-delta up" id="kpi-leads-d">Loading...</div></div>
+        <div class="kpi-card"><div class="kpi-card-icon">💷</div><div class="kpi-card-label">Pipeline Value</div><div class="kpi-card-val gold" id="kpi-pipeline">—</div><div class="kpi-card-delta up" id="kpi-pipeline-d">Loading...</div></div>
+        <div class="kpi-card"><div class="kpi-card-icon">🎯</div><div class="kpi-card-label">Onboarding Completions</div><div class="kpi-card-val" id="kpi-ob">—</div><div class="kpi-card-delta up" id="kpi-ob-d">Loading...</div></div>
+        <div class="kpi-card"><div class="kpi-card-icon">⭐</div><div class="kpi-card-label">Avg Lead Score</div><div class="kpi-card-val gold" id="kpi-score">—</div><div class="kpi-card-delta" id="kpi-score-d">Loading...</div></div>
+      </div>
+      <div class="ag2">
+        <div class="admin-chart-card">
+          <div class="admin-chart-header"><div class="admin-chart-title">Lead Volume (weekly)</div></div>
+          <div class="chart-area"><svg class="chart-svg" id="chartLeads"></svg></div>
+        </div>
+        <div class="admin-chart-card">
+          <div class="admin-chart-header"><div class="admin-chart-title">Pipeline Value (£K)</div></div>
+          <div class="chart-area"><svg class="chart-svg" id="chartPipeline"></svg></div>
+        </div>
+      </div>
+      <div class="admin-chart-card">
+        <div class="admin-chart-header">
+          <div class="admin-chart-title">Live Activity Feed</div>
+          <span id="lastActivityTime" style="font-size:.7rem;color:var(--text-dimmer)"></span>
+        </div>
+        <div id="activityFeed"><div class="loading-row">⬡ Loading activity...</div></div>
+      </div>
+    </div>
+
+    <!-- ════ LEADS ════ -->
+    <div class="tab-panel" id="tab-leads">
+      <div class="ag4">
+        <div class="kpi-card"><div class="kpi-card-label">🆕 New</div><div class="kpi-card-val" id="l-new">—</div></div>
+        <div class="kpi-card"><div class="kpi-card-label">✅ Qualified</div><div class="kpi-card-val gold" id="l-qual">—</div></div>
+        <div class="kpi-card"><div class="kpi-card-label">📄 In Proposal</div><div class="kpi-card-val" id="l-prop">—</div></div>
+        <div class="kpi-card"><div class="kpi-card-label">🏆 Closed Won</div><div class="kpi-card-val green" id="l-won">—</div></div>
+      </div>
+      <div class="admin-chart-card">
+        <div class="admin-chart-header">
+          <div class="admin-chart-title">All Leads</div>
+          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+            <input type="text" id="leadSearch" placeholder="Search..." style="background:var(--glass);border:1px solid var(--glass-border);border-radius:7px;padding:.4rem .75rem;color:var(--text);font-size:.8rem;outline:none;width:160px" oninput="renderLeadsTable()"/>
+            <select id="leadFilter" style="background:var(--glass);border:1px solid var(--glass-border);border-radius:7px;padding:.4rem .65rem;color:var(--text-dim);font-size:.78rem;outline:none" onchange="renderLeadsTable()">
+              <option value="">All Statuses</option>
+              <option>New</option><option>Contacted</option><option>Qualified</option><option>Proposal</option><option>Closed Won</option><option>Closed Lost</option>
+            </select>
+            <a href="contact.html" class="btn btn-gold btn-sm">+ Add</a>
+          </div>
+        </div>
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+          <table class="leads-table"><thead><tr><th>Company</th><th>Contact</th><th>Industry</th><th>Budget</th><th>Score</th><th>Status</th><th>Date</th><th></th></tr></thead>
+          <tbody id="leadsBody"><tr><td colspan="8" class="loading-row">⬡ Loading leads...</td></tr></tbody></table>
+        </div>
+        <div id="leadsEmpty" style="display:none"><div class="empty-state"><div class="empty-state-icon">👥</div><p>No leads yet.</p><a href="contact.html" class="btn btn-gold btn-sm">Add First Lead</a></div></div>
+      </div>
+    </div>
+
+    <!-- ════ ONBOARDING ════ -->
+    <div class="tab-panel" id="tab-onboarding">
+      <div class="ag4">
+        <div class="kpi-card"><div class="kpi-card-label">📋 Total</div><div class="kpi-card-val" id="ob-total">—</div></div>
+        <div class="kpi-card"><div class="kpi-card-label">⭐ High Priority (80+)</div><div class="kpi-card-val gold" id="ob-high">—</div></div>
+        <div class="kpi-card"><div class="kpi-card-label">📊 Avg Score</div><div class="kpi-card-val" id="ob-avg">—</div></div>
+        <div class="kpi-card"><div class="kpi-card-label">📅 This Week</div><div class="kpi-card-val green" id="ob-week">—</div></div>
+      </div>
+      <div class="admin-chart-card">
+        <div class="admin-chart-header"><div class="admin-chart-title">Onboarding Submissions — Full AI Intelligence</div><span style="font-size:.72rem;color:var(--text-dimmer)">Click to view full assessment</span></div>
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+          <table class="leads-table"><thead><tr><th>Company</th><th>Industry</th><th>Budget</th><th>Monthly Costs</th><th>Timeline</th><th>Challenge</th><th>Score</th><th>Date</th><th></th></tr></thead>
+          <tbody id="obBody"><tr><td colspan="9" class="loading-row">⬡ Loading submissions...</td></tr></tbody></table>
+        </div>
+        <div id="obEmpty" style="display:none"><div class="empty-state"><div class="empty-state-icon">🎯</div><p>No onboarding submissions yet.</p></div></div>
+      </div>
+    </div>
+
+    <!-- ════ PIPELINE ════ -->
+    <div class="tab-panel" id="tab-pipeline">
+      <div class="ag4">
+        <div class="kpi-card"><div class="kpi-card-label">💷 Total Pipeline</div><div class="kpi-card-val gold" id="pipe-total">—</div></div>
+        <div class="kpi-card"><div class="kpi-card-label">⚖️ Weighted (35%)</div><div class="kpi-card-val" id="pipe-weighted">—</div></div>
+        <div class="kpi-card"><div class="kpi-card-label">📊 Avg Deal</div><div class="kpi-card-val" id="pipe-avg">—</div></div>
+        <div class="kpi-card"><div class="kpi-card-label">🔓 Open Deals</div><div class="kpi-card-val" id="pipe-open">—</div></div>
+      </div>
+      <div class="admin-chart-card">
+        <div class="admin-chart-header"><div class="admin-chart-title">Active Pipeline</div><a href="contact.html" class="btn btn-gold btn-sm">+ Add Deal</a></div>
+        <div id="pipelineRows"><div class="loading-row">⬡ Loading pipeline...</div></div>
+      </div>
+      <div class="admin-chart-card" style="margin-top:1.25rem">
+        <div class="admin-chart-header"><div class="admin-chart-title">Pipeline by Stage</div></div>
+        <div id="stageBars" style="display:flex;flex-direction:column;gap:.75rem;margin-top:.5rem"></div>
+      </div>
+    </div>
+
+    <!-- ════ ANALYTICS ════ -->
+    <div class="tab-panel" id="tab-analytics">
+      <div class="ag3">
+        <div class="kpi-card"><div class="kpi-card-label">📈 MRR</div><div class="kpi-card-val gold" id="an-mrr">—</div><div class="kpi-card-delta up" id="an-mrr-d"></div></div>
+        <div class="kpi-card"><div class="kpi-card-label">📊 ARR</div><div class="kpi-card-val" id="an-arr">—</div></div>
+        <div class="kpi-card"><div class="kpi-card-label">🎯 Avg Contract</div><div class="kpi-card-val" id="an-acv">—</div></div>
+      </div>
+      <div class="admin-chart-card">
+        <div class="admin-chart-header"><div class="admin-chart-title">Revenue Growth Trajectory</div></div>
+        <div class="chart-area"><svg class="chart-svg" id="chartRevenue"></svg></div>
+      </div>
+      <div class="ag2" style="margin-top:1.25rem">
+        <div class="admin-chart-card"><div class="admin-chart-header"><div class="admin-chart-title">By Industry</div></div><div id="industryBreakdown" style="display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.75rem"></div></div>
+        <div class="admin-chart-card"><div class="admin-chart-header"><div class="admin-chart-title">By Budget Range</div></div><div id="budgetBreakdown" style="display:flex;flex-direction:column;gap:.6rem;margin-top:.75rem"></div></div>
+      </div>
+    </div>
+
+    <!-- ════ INVESTOR ════ -->
+    <div class="tab-panel" id="tab-investor">
+      <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;flex-wrap:wrap">
+        <div class="badge"><span class="badge-dot"></span>Investor Intelligence — Confidential</div>
+        <button class="btn btn-outline btn-sm" onclick="exportData()">⬇ Export Report</button>
+      </div>
+      <div class="ag4">
+        <div class="kpi-card"><div class="kpi-card-label">📈 Projected ARR</div><div class="kpi-card-val gold" id="inv-arr">—</div><div class="kpi-card-delta up" id="inv-arr-d"></div></div>
+        <div class="kpi-card"><div class="kpi-card-label">💷 Pipeline</div><div class="kpi-card-val" id="inv-pipe">—</div></div>
+        <div class="kpi-card"><div class="kpi-card-label">👥 Total Leads</div><div class="kpi-card-val green" id="inv-leads">—</div></div>
+        <div class="kpi-card"><div class="kpi-card-label">🏆 Won</div><div class="kpi-card-val" id="inv-dep">—</div></div>
+      </div>
+      <div class="ag2">
+        <div class="admin-chart-card"><div class="admin-chart-header"><div class="admin-chart-title">Revenue Trajectory</div></div><div class="chart-area"><svg class="chart-svg" id="chartInvRev"></svg></div></div>
+        <div class="admin-chart-card"><div class="admin-chart-header"><div class="admin-chart-title">Lead Acquisition</div></div><div class="chart-area"><svg class="chart-svg" id="chartInvLeads"></svg></div></div>
+      </div>
+      <div class="admin-chart-card" style="margin-top:1.25rem">
+        <div class="admin-chart-header"><div class="admin-chart-title">Phase Roadmap</div></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:.75rem">
+          <div class="card card-gold"><div style="font-size:.65rem;color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem">Phase 1 — Active</div><h4>Custom Deployments</h4><p style="font-size:.8rem;margin-top:.4rem">High-ticket enterprise builds.</p></div>
+          <div class="card"><div style="font-size:.65rem;color:var(--text-dimmer);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem">Phase 2</div><h4>White-Label Licensing</h4><p style="font-size:.8rem;margin-top:.4rem">Recurring licence revenue.</p></div>
+          <div class="card"><div style="font-size:.65rem;color:var(--text-dimmer);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem">Phase 3</div><h4>SaaS Platform</h4><p style="font-size:.8rem;margin-top:.4rem">Scalable recurring revenue.</p></div>
+          <div class="card"><div style="font-size:.65rem;color:var(--text-dimmer);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem">Phase 4</div><h4>Ecosystem & APIs</h4><p style="font-size:.8rem;margin-top:.4rem">API monetisation at scale.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ TEXTBEE ════ -->
+    <div class="tab-panel" id="tab-textbee">
+      <div class="admin-chart-card">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap">
+          <div style="width:52px;height:52px;border-radius:14px;background:var(--glass-gold);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0">📱</div>
+          <div style="flex:1">
+            <h3 style="margin-bottom:.25rem">TextBee SMS Notifications</h3>
+            <div style="display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600" id="tbStatusRow">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--danger)" id="tbDot"></div>
+              <span id="tbLabel">Loading configuration...</span>
+            </div>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="sendTestSMS()">📤 Send Test SMS</button>
+        </div>
+        <div style="background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.15);border-radius:12px;padding:1.1rem;margin-bottom:1.5rem;font-size:.85rem;line-height:1.75;color:var(--text-dim)">
+          <strong style="color:var(--gold)">How it works:</strong> Credentials are saved to Supabase. Every lead and onboarding submission triggers an instant SMS with full details — company, budget, project goals, lead score, and AI recommendations.
+        </div>
+        <h4 style="margin-bottom:1rem;font-size:.95rem">API Credentials</h4>
+        <div class="tb-grid">
+          <div class="field"><label>TextBee API Key</label><input type="password" id="tb-api-key" placeholder="Your TextBee API key" autocomplete="off"/><div class="field-note">TextBee Dashboard → Settings → API Keys</div></div>
+          <div class="field"><label>Device ID</label><input type="text" id="tb-device-id" placeholder="e.g. 64a7f3b2c1e8d9f0a2b3c4d5"/><div class="field-note">TextBee Dashboard → My Devices</div></div>
+          <div class="field"><label>Your Phone Number</label><input type="tel" id="tb-phone" placeholder="+44 7700 000000"/><div class="field-note">Include country code</div></div>
+          <div class="field"><label>Sender Name (optional)</label><input type="text" id="tb-sender" placeholder="Apex AI Launch" maxlength="11"/></div>
+        </div>
+        <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-gold" onclick="saveTextBee()">💾 Save to Supabase</button>
+          <button class="btn btn-ghost btn-sm" onclick="clearTextBee()">Clear</button>
+          <span id="tbSaveStatus" style="font-size:.82rem"></span>
+        </div>
+        <div style="margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--border-subtle)">
+          <h4 style="margin-bottom:1.1rem;font-size:.95rem">Notification Triggers</h4>
+          <div class="tb-trigger-row"><input type="checkbox" id="trig-lead" checked/><label for="trig-lead" style="cursor:pointer;flex:1"><strong>Contact Form Submission</strong> — Full lead details + project goals + score</label></div>
+          <div class="tb-trigger-row"><input type="checkbox" id="trig-ob" checked/><label for="trig-ob" style="cursor:pointer;flex:1"><strong>AI Onboarding Completion</strong> — Challenges, budget, monthly costs, timeline, AI recommendations</label></div>
+          <div class="tb-trigger-row"><input type="checkbox" id="trig-high" checked/><label for="trig-high" style="cursor:pointer;flex:1"><strong>High Priority Alert (80+)</strong> — Immediate second alert for premium prospects</label></div>
+          <div class="tb-trigger-row"><input type="checkbox" id="trig-qualify"/><label for="trig-qualify" style="cursor:pointer;flex:1"><strong>Lead Qualified</strong> — When you manually qualify a lead</label></div>
+        </div>
+        <div style="margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--border-subtle)">
+          <h4 style="margin-bottom:.85rem;font-size:.95rem">SMS Preview</h4>
+          <div style="display:flex;gap:.75rem;margin-bottom:.85rem;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" onclick="showSMSPreview('lead')" id="prev-lead-btn" style="border-color:var(--gold);color:var(--gold)">Contact Form</button>
+            <button class="btn btn-ghost btn-sm" onclick="showSMSPreview('ob')" id="prev-ob-btn">AI Onboarding</button>
+          </div>
+          <div class="tb-preview" id="smsPreview">Loading preview...</div>
+        </div>
+        <div style="margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--border-subtle)">
+          <a href="https://textbee.dev" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🔗 Get TextBee Free →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ SMS LOG ════ -->
+    <div class="tab-panel" id="tab-smslog">
+      <div class="admin-chart-card">
+        <div class="admin-chart-header"><div class="admin-chart-title">SMS Delivery Log</div><button class="btn btn-ghost btn-sm" onclick="clearSMSLog()">Clear</button></div>
+        <div id="smsLogBody"><div class="loading-row">⬡ Loading log...</div></div>
+      </div>
+    </div>
+
+    <!-- ════ SETTINGS ════ -->
+    <div class="tab-panel" id="tab-settings">
+      <div class="settings-section">
+        <h4>🔐 Supabase Auth</h4>
+        <div id="sbAuthInfo" style="font-size:.875rem;color:var(--text-dim);line-height:1.8">Loading...</div>
+        <p style="font-size:.82rem;color:var(--text-dimmer);margin-top:.75rem">To change your password or email, visit your Supabase Dashboard → Authentication → Users.</p>
+      </div>
+      <div class="settings-section">
+        <h4>🗄️ Data Management</h4>
+        <p style="font-size:.875rem;margin-bottom:1.25rem">Seed demo data to preview the dashboard, or export all live Supabase data as JSON.</p>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+          <button class="btn btn-gold btn-sm" onclick="seedDemoData()">⬡ Load Demo Data</button>
+          <button class="btn btn-outline btn-sm" onclick="exportData()">⬇ Export JSON</button>
+          <button class="btn btn-sm" style="background:rgba(255,77,109,.08);color:var(--danger);border:1px solid rgba(255,77,109,.2)" onclick="clearAllData()">🗑 Clear All Data</button>
+        </div>
+        <div id="seedStatus" style="font-size:.8rem;margin-top:.75rem"></div>
+      </div>
+      <div class="settings-section">
+        <h4>ℹ️ System Info</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;font-size:.82rem;color:var(--text-dim)">
+          <div>Version: <span style="color:var(--text)">Apex AI Launch v3 + Supabase</span></div>
+          <div>Auth: <span style="color:var(--success)">Supabase JWT</span></div>
+          <div>Database: <span style="color:var(--success)">Supabase PostgreSQL</span></div>
+          <div>TextBee: <span id="settingsTBStatus" style="color:var(--text)">Checking...</span></div>
+          <div style="grid-column:1/-1">Project: <span style="color:var(--gold)">mdgwaismtvfgazodcjpe.supabase.co</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /admin-main -->
+</div><!-- /admin-layout -->
+
+<!-- Supabase client first, then main.js, then admin logic -->
+<script src="lib/supabase.js"></script>
+<script src="main.js"></script>
+<script>
+/* ══════════════════════════════════════════════════
+   AUTH GUARD — Supabase session
+══════════════════════════════════════════════════ */
+(async function() {
+  if (!SB.Auth.isValid()) {
+    const ok = await SB.Auth.refresh();
+    if (!ok) { window.location.href = 'admin-login.html'; return; }
+  }
+  initAdmin();
+  // Safety: reveal body after 3s max regardless
+  setTimeout(() => { document.body.style.visibility = 'visible'; }, 3000);
+})();
+
+/* ══════════════════════════════════════════════════
+   IN-MEMORY CACHE (for charts / render speed)
+══════════════════════════════════════════════════ */
+const CACHE = { leads: [], obs: [], activity: [], smslog: [], tb: {} };
+
+/* ══════════════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════════════ */
+function fmt(n) {
+  if (n >= 1000000) return '£' + (n/1000000).toFixed(1) + 'M';
+  if (n >= 1000)    return '£' + (n/1000).toFixed(0) + 'K';
+  return '£' + Math.round(n).toLocaleString();
+}
+function budgetToNum(b) {
+  if (!b) return 15000;
+  if (b.includes('500K')) return 500000;
+  if (b.includes('150K')) return 200000;
+  if (b.includes('50K'))  return 75000;
+  if (b.includes('10K'))  return 25000;
+  return 15000;
+}
+function scoreClass(s) { return s>=80?'score-high':s>=55?'score-med':'score-low'; }
+function scoreLbl(s)   { return s>=80?s+' HIGH':s>=55?s+' MED':s+' LOW'; }
+function stClass(s)    { return ({New:'status-new',Contacted:'status-contact',Qualified:'status-qual',Proposal:'status-contact','Closed Won':'status-qual','Closed Lost':'status-new'})[s]||'status-new'; }
+function set(id, v)    { const el=document.getElementById(id); if(el) el.textContent=v; }
+function timeAgo(iso) {
+  const s=(Date.now()-new Date(iso))/1000;
+  if(s<60)return Math.round(s)+'s ago';if(s<3600)return Math.round(s/60)+'m ago';
+  if(s<86400)return Math.round(s/3600)+'h ago';return Math.round(s/86400)+'d ago';
+}
+
+/* ══════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════ */
+async function initAdmin() {
+  document.body.style.visibility = 'visible';
+  const user = SB.Auth.getUser();
+  const name = localStorage.getItem('al_admin_name') || user?.email?.split('@')[0] || 'Admin';
+  const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  set('adminWelcome', 'Welcome back, ' + name + ' · ' + new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}));
+  set('adminInitials', initials);
+
+  // Auth info in settings
+  const authEl = document.getElementById('sbAuthInfo');
+  if (authEl) authEl.innerHTML = `Signed in as: <strong style="color:var(--text)">${user?.email||'—'}</strong><br/>User ID: <span style="color:var(--text-dimmer);font-size:.78rem">${(user?.id||'—').slice(0,20)}...</span><br/>Session expires: <span style="color:var(--text-dimmer);font-size:.78rem">${new Date(SB.Auth.getSession()?.expires_at||0).toLocaleString('en-GB')}</span>`;
+
+  // Wire sidebar
+  document.querySelectorAll('.admin-nav-item[data-tab]').forEach(item => {
+    item.addEventListener('click', () => showTab(item.getAttribute('data-tab'), item));
+  });
+
+  // Load TextBee from Supabase
+  await loadTextBeeConfig();
+  showSMSPreview('lead');
+
+  // Load all data
+  await refreshAll();
+
+  // Update Supabase status indicator
+  set('sbStatus', '');
+  document.getElementById('sbStatus').innerHTML = '<div style="width:6px;height:6px;border-radius:50%;background:var(--success)" id="sbDot"></div>Live';
+
+  // Realtime polling every 30s
+  SB.Realtime.on('leads', data => { CACHE.leads = data; renderKPIs(); renderLeadsTable(); renderCharts(); }, 30000);
+  SB.Realtime.on('onboarding_submissions', data => { CACHE.obs = data; renderKPIs(); renderOBTable(); }, 30000);
+}
+
+/* ══════════════════════════════════════════════════
+   TAB NAVIGATION
+══════════════════════════════════════════════════ */
+const TAB_TITLES = {
+  overview:'Overview', leads:'Lead Management', onboarding:'Onboarding Submissions',
+  pipeline:'Sales Pipeline', analytics:'Revenue Analytics', investor:'Investor Dashboard',
+  textbee:'TextBee SMS', smslog:'SMS Delivery Log', settings:'Settings'
+};
+
+function showTab(id, el) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item[data-tab]').forEach(i=>i.classList.remove('act'));
+  const panel = document.getElementById('tab-'+id);
+  if (panel) panel.classList.add('active');
+  if (el) el.classList.add('act');
+  set('pageTitle', TAB_TITLES[id]||id);
+  if (id==='analytics')  { renderAnalytics(); setTimeout(()=>drawLineChart('chartRevenue',buildRevData(),'#C9A84C'),80); }
+  if (id==='investor')   { setTimeout(()=>{ drawLineChart('chartInvRev',buildRevData(),'#C9A84C'); drawLineChart('chartInvLeads',buildLeadData(),'#4A9EFF'); },80); }
+  if (id==='smslog')     renderSMSLog();
+  if (id==='pipeline')   renderPipeline();
+}
+
+/* ══════════════════════════════════════════════════
+   REFRESH ALL — fetches from Supabase
+══════════════════════════════════════════════════ */
+async function refreshAll() {
+  // Parallel fetch
+  const [leadsRes, obsRes, actRes, smsRes] = await Promise.all([
+    SB.db('leads').order('created_at',{ascending:false}).limit(500).get(),
+    SB.db('onboarding_submissions').order('created_at',{ascending:false}).limit(200).get(),
+    SB.db('activity_log').order('created_at',{ascending:false}).limit(60).get(),
+    SB.db('sms_log').order('created_at',{ascending:false}).limit(100).get()
+  ]);
+  if (leadsRes.data) CACHE.leads = leadsRes.data;
+  if (obsRes.data)   CACHE.obs   = obsRes.data;
+  if (actRes.data)   CACHE.activity = actRes.data;
+  if (smsRes.data)   CACHE.smslog   = smsRes.data;
+
+  set('nb-leads', CACHE.leads.length);
+  set('nb-ob',    CACHE.obs.length);
+
+  renderKPIs();
+  renderLeadsTable();
+  renderOBTable();
+  renderPipeline();
+  renderActivity();
+  renderCharts();
+}
+
+/* ══════════════════════════════════════════════════
+   KPIs
+══════════════════════════════════════════════════ */
+function renderKPIs() {
+  const leads = CACHE.leads, obs = CACHE.obs;
+  const pipeVal = leads.reduce((s,l)=>s+budgetToNum(l.budget_range||l.project_budget),0);
+  const scores  = leads.filter(l=>l.lead_score).map(l=>+l.lead_score);
+  const avg     = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : 0;
+
+  set('kpi-leads', leads.length);
+  set('kpi-leads-d', leads.filter(l=>l.status==='New').length+' new · '+leads.filter(l=>l.status==='Qualified').length+' qualified');
+  set('kpi-pipeline', fmt(pipeVal));
+  set('kpi-pipeline-d', leads.length+' opportunities');
+  set('kpi-ob', obs.length);
+  set('kpi-ob-d', 'High priority: '+obs.filter(o=>(o.lead_score||0)>=80).length);
+  set('kpi-score', avg||'—');
+  set('kpi-score-d', scores.length?'Across '+scores.length+' scored':'No scored leads yet');
+
+  set('l-new',  leads.filter(l=>l.status==='New').length);
+  set('l-qual', leads.filter(l=>l.status==='Qualified').length);
+  set('l-prop', leads.filter(l=>l.status==='Proposal').length);
+  set('l-won',  leads.filter(l=>l.status==='Closed Won').length);
+
+  const openVal = leads.filter(l=>!['Closed Won','Closed Lost'].includes(l.status)).reduce((s,l)=>s+budgetToNum(l.budget_range||l.project_budget),0);
+  const openCnt = leads.filter(l=>!['Closed Won','Closed Lost'].includes(l.status)).length;
+  set('pipe-total',    fmt(openVal));
+  set('pipe-weighted', fmt(Math.round(openVal*.35)));
+  set('pipe-avg',      openCnt ? fmt(Math.round(openVal/openCnt)) : '£0');
+  set('pipe-open',     openCnt);
+
+  const mrr = Math.round(pipeVal*.04);
+  set('an-mrr', fmt(mrr)); set('an-mrr-d', 'Based on pipeline'); set('an-arr', fmt(mrr*12)); set('an-acv', leads.length?fmt(Math.round(pipeVal/leads.length)):'£0');
+
+  set('ob-total', obs.length);
+  set('ob-high',  obs.filter(o=>(o.lead_score||0)>=80).length);
+  const obS = obs.map(o=>+(o.lead_score||0)).filter(Boolean);
+  set('ob-avg', obS.length?Math.round(obS.reduce((a,b)=>a+b,0)/obS.length):'—');
+  set('ob-week', obs.filter(o=>new Date(o.created_at||0)>new Date(Date.now()-7*86400000)).length);
+
+  set('inv-arr',  fmt(mrr*12)); set('inv-arr-d','Based on £'+Math.round(mrr/1000)+'K MRR');
+  set('inv-pipe', fmt(pipeVal)); set('inv-leads', leads.length); set('inv-dep', leads.filter(l=>l.status==='Closed Won').length);
+}
+
+/* ══════════════════════════════════════════════════
+   LEADS TABLE
+══════════════════════════════════════════════════ */
+function renderLeadsTable() {
+  const q = (document.getElementById('leadSearch')?.value||'').toLowerCase();
+  const f = document.getElementById('leadFilter')?.value||'';
+  const filtered = CACHE.leads.filter(l=>{
+    const matchQ = !q || JSON.stringify(l).toLowerCase().includes(q);
+    const matchF = !f || l.status===f;
+    return matchQ && matchF;
+  });
+  const tbody = document.getElementById('leadsBody');
+  const empty = document.getElementById('leadsEmpty');
+  if (!tbody) return;
+  if (!filtered.length) { tbody.innerHTML=''; if(empty) empty.style.display='block'; return; }
+  if (empty) empty.style.display='none';
+  tbody.innerHTML = filtered.map(l=>{
+    const sc = +(l.lead_score||0);
+    const nm = l.name || l.full_name || '—';
+    const co = l.company || '—';
+    const bd = l.budget_range || l.project_budget || '—';
+    const date = l.created_at ? new Date(l.created_at).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}) : '—';
+    return `<tr style="cursor:pointer" onclick="viewLead('${l.id}')">
+      <td><b>${co}</b></td><td style="color:var(--text-dim)">${nm}</td>
+      <td style="color:var(--text-dimmer);font-size:.8rem">${l.industry||'—'}</td>
+      <td style="color:var(--gold);font-weight:600">${bd}</td>
+      <td><span class="lead-score-pill ${scoreClass(sc)}">${scoreLbl(sc)}</span></td>
+      <td><span class="status-badge ${stClass(l.status)}">${l.status||'New'}</span></td>
+      <td style="color:var(--text-dimmer);font-size:.78rem">${date}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();viewLead('${l.id}')">View →</button></td>
+    </tr>`;
+  }).join('');
+}
+
+/* ══════════════════════════════════════════════════
+   LEAD DETAIL MODAL
+══════════════════════════════════════════════════ */
+function viewLead(id) {
+  const lead = CACHE.leads.find(l=>l.id===id);
+  if (!lead) return;
+  const sc = +(lead.lead_score||0);
+  const date = lead.created_at ? new Date(lead.created_at).toLocaleString('en-GB') : '—';
+  const nm = lead.name||lead.full_name||'—';
+  const co = lead.company||'—';
+  const bd = lead.budget_range||lead.project_budget||'—';
+  const goals = lead.project_details||lead.project_goals||lead.message||'Not provided';
+  document.getElementById('leadModalTitle').textContent = co;
+  document.getElementById('leadModalBadge').innerHTML = `<span class="lead-score-pill ${scoreClass(sc)}">${scoreLbl(sc)}</span>&nbsp;<span class="status-badge ${stClass(lead.status)}">${lead.status||'New'}</span>`;
+  document.getElementById('leadModalBody').innerHTML = `
+    <div class="lead-detail-grid">
+      <div class="detail-item"><label>Company</label><span>${co}</span></div>
+      <div class="detail-item"><label>Contact</label><span>${nm}</span></div>
+      <div class="detail-item"><label>Email</label><span>${lead.email||'—'}</span></div>
+      <div class="detail-item"><label>Phone</label><span>${lead.phone||'—'}</span></div>
+      <div class="detail-item"><label>Industry</label><span>${lead.industry||lead.business_type||'—'}</span></div>
+      <div class="detail-item"><label>Company Size</label><span>${lead.company_size||'—'}</span></div>
+      <div class="detail-item"><label>Budget Range</label><span style="color:var(--gold);font-weight:700">${bd}</span></div>
+      <div class="detail-item"><label>Urgency / Timeline</label><span>${lead.urgency||'—'}</span></div>
+      <div class="detail-item"><label>Source</label><span>${lead.source||'Contact Form'}</span></div>
+      <div class="detail-item"><label>Submitted</label><span>${date}</span></div>
+      <div class="detail-item full"><label>Project Goals / What They Want to Achieve</label><div class="detail-box">${goals}</div></div>
+      <div class="detail-item full"><label>Notes</label><div class="detail-box" style="min-height:36px">${lead.notes||'—'}</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:.75rem;margin-top:1.5rem;flex-wrap:wrap;padding-top:1.25rem;border-top:1px solid var(--border-subtle)">
+      <label style="font-size:.78rem;color:var(--text-dimmer)">Status:</label>
+      <select id="leadStatusSel" style="background:var(--glass);border:1px solid var(--glass-border);border-radius:8px;padding:.5rem .75rem;color:var(--text);font-size:.85rem;outline:none">
+        ${['New','Contacted','Qualified','Proposal','Closed Won','Closed Lost'].map(s=>`<option${s===lead.status?' selected':''}>${s}</option>`).join('')}
+      </select>
+      <button class="btn btn-gold btn-sm" onclick="updateLeadStatus('${id}')">Save</button>
+      <button class="btn btn-sm" style="background:rgba(255,77,109,.08);color:var(--danger);border:1px solid rgba(255,77,109,.2)" onclick="deleteLead('${id}')">Delete</button>
+    </div>`;
+  document.getElementById('leadModal').classList.add('open');
+}
+
+async function updateLeadStatus(id) {
+  const sel = document.getElementById('leadStatusSel')?.value;
+  const { error } = await SB.db('leads').eq('id',id).update({ status: sel });
+  if (error) { alert('Error: ' + error); return; }
+  const lead = CACHE.leads.find(l=>l.id===id);
+  if (lead) lead.status = sel;
+  await addActivity('✅', 'Lead status updated', (lead?.company||id) + ' → ' + sel);
+  if (sel==='Qualified' && document.getElementById('trig-qualify')?.checked) {
+    const msg = `✅ LEAD QUALIFIED\n\nCompany: ${lead?.company||id}\nBudget: ${lead?.budget_range||'—'}\nScore: ${lead?.lead_score||'—'}/100\n\napexlaunch.systems/admin`;
+    await sendSMS(CACHE.tb?.phone, msg, 'Qualified: '+(lead?.company||id));
+  }
+  closeLead(); refreshAll();
+}
+
+async function deleteLead(id) {
+  if (!confirm('Delete this lead permanently from Supabase?')) return;
+  await SB.db('leads').eq('id',id).delete();
+  closeLead(); refreshAll();
+}
+
+function closeLead() { document.getElementById('leadModal').classList.remove('open'); }
+document.getElementById('leadModal').addEventListener('click', e=>{ if(e.target===e.currentTarget) closeLead(); });
+
+/* ══════════════════════════════════════════════════
+   ONBOARDING TABLE
+══════════════════════════════════════════════════ */
+function renderOBTable() {
+  const tbody = document.getElementById('obBody');
+  const empty = document.getElementById('obEmpty');
+  if (!tbody) return;
+  if (!CACHE.obs.length) { tbody.innerHTML=''; if(empty) empty.style.display='block'; return; }
+  if (empty) empty.style.display='none';
+  tbody.innerHTML = CACHE.obs.map(o=>{
+    const sc = +(o.lead_score||0);
+    const date = o.created_at ? new Date(o.created_at).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}) : '—';
+    const ch = (o.operational_challenges||'').slice(0,50)+((o.operational_challenges||'').length>50?'…':'');
+    return `<tr style="cursor:pointer" onclick="viewOB('${o.id}')">
+      <td><b>${o.company_name||'—'}</b></td>
+      <td style="color:var(--text-dimmer);font-size:.8rem">${o.industry||'—'}</td>
+      <td style="color:var(--gold);font-weight:600">${o.budget_range||'—'}</td>
+      <td style="color:var(--text-dimmer);font-size:.8rem">${o.monthly_operational_costs||'—'}</td>
+      <td style="color:var(--text-dim);font-size:.8rem">${o.urgency_timeline||'—'}</td>
+      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-dimmer);font-size:.78rem">${ch}</td>
+      <td><span class="lead-score-pill ${scoreClass(sc)}">${scoreLbl(sc)}</span></td>
+      <td style="font-size:.75rem;color:var(--text-dimmer)">${date}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();viewOB('${o.id}')">View →</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function viewOB(id) {
+  const o = CACHE.obs.find(x=>x.id===id);
+  if (!o) return;
+  const sc = +(o.lead_score||0);
+  document.getElementById('leadModalTitle').textContent = (o.company_name||'Company') + ' — AI Assessment';
+  document.getElementById('leadModalBadge').innerHTML = `<span class="lead-score-pill ${scoreClass(sc)}">${scoreLbl(sc)}</span>`;
+  document.getElementById('leadModalBody').innerHTML = `
+    <div class="lead-detail-grid">
+      <div class="detail-item"><label>Company</label><span>${o.company_name||'—'}</span></div>
+      <div class="detail-item"><label>Industry</label><span>${o.industry||'—'}</span></div>
+      <div class="detail-item"><label>Company Size</label><span>${o.company_size||'—'}</span></div>
+      <div class="detail-item"><label>Budget Range</label><span style="color:var(--gold);font-weight:700">${o.budget_range||'—'}</span></div>
+      <div class="detail-item"><label>Monthly Op. Costs</label><span style="color:var(--gold)">${o.monthly_operational_costs||'—'}</span></div>
+      <div class="detail-item"><label>Timeline</label><span>${o.urgency_timeline||'—'}</span></div>
+      <div class="detail-item"><label>Contact</label><span>${o.contact_name||'—'}</span></div>
+      <div class="detail-item"><label>Email</label><span>${o.contact_email||'—'}</span></div>
+      <div class="detail-item full"><label>Operational Challenges</label><div class="detail-box">${o.operational_challenges||'—'}</div></div>
+      <div class="detail-item full"><label>Software Stack</label><div class="detail-box">${o.software_stack||'—'}</div></div>
+      <div class="detail-item full"><label>Desired AI Capabilities</label><div class="detail-box">${o.desired_ai_capabilities||'—'}</div></div>
+      <div class="detail-item full"><label>Biggest Inefficiencies</label><div class="detail-box">${o.biggest_inefficiencies||'—'}</div></div>
+      <div class="detail-item full"><label>⬡ AI Recommendations — What We Need to Achieve</label><div class="detail-box" style="color:var(--gold-light);border-color:rgba(201,168,76,.2)">${(o.ai_recommendations||'—').replace(/\n/g,'<br/>')}</div></div>
+    </div>
+    <div style="display:flex;gap:.75rem;margin-top:1.5rem;flex-wrap:wrap;padding-top:1.25rem;border-top:1px solid var(--border-subtle)">
+      <button class="btn btn-gold btn-sm" onclick="convertOBToLead('${id}')">⬡ Convert to Lead</button>
+      <button class="btn btn-outline btn-sm" onclick="resendOBSMS('${id}')">📤 Re-send SMS</button>
+      <button class="btn btn-sm" style="background:rgba(255,77,109,.08);color:var(--danger);border:1px solid rgba(255,77,109,.2)" onclick="deleteOB('${id}')">Delete</button>
+    </div>`;
+  document.getElementById('leadModal').classList.add('open');
+}
+
+async function convertOBToLead(id) {
+  const o = CACHE.obs.find(x=>x.id===id);
+  if (!o) return;
+  const { data, error } = await SB.db('leads').insert({
+    name: o.contact_name, company: o.company_name, email: o.contact_email,
+    phone: o.contact_phone, industry: o.industry, company_size: o.company_size,
+    project_details: (o.operational_challenges||'') + '\n\nWants to achieve:\n' + (o.ai_recommendations||''),
+    budget_range: o.budget_range, urgency: o.urgency_timeline,
+    notes: 'Stack: '+(o.software_stack||'—')+'\nCosts: '+(o.monthly_operational_costs||'—'),
+    lead_score: o.lead_score, status: 'New', source: 'Onboarding Quiz'
+  });
+  if (error) { alert('Error: '+error); return; }
+  await addActivity('🎯','Onboarding converted to lead', o.company_name);
+  closeLead(); refreshAll();
+}
+
+async function resendOBSMS(id) {
+  const o = CACHE.obs.find(x=>x.id===id);
+  if (o) await sendSMSOB(o);
+  closeLead();
+}
+
+async function deleteOB(id) {
+  if (!confirm('Delete this submission from Supabase?')) return;
+  await SB.db('onboarding_submissions').eq('id',id).delete();
+  closeLead(); refreshAll();
+}
+
+/* ══════════════════════════════════════════════════
+   PIPELINE
+══════════════════════════════════════════════════ */
+function renderPipeline() {
+  const open   = CACHE.leads.filter(l=>!['Closed Won','Closed Lost'].includes(l.status));
+  const rows   = document.getElementById('pipelineRows');
+  const bars   = document.getElementById('stageBars');
+  if (!rows) return;
+  if (!open.length) { rows.innerHTML='<div class="empty-state"><div class="empty-state-icon">📈</div><p>No active pipeline yet.</p><a href="contact.html" class="btn btn-gold btn-sm">Add Leads →</a></div>'; return; }
+  const sorted = [...open].sort((a,b)=>budgetToNum(b.budget_range||b.project_budget)-budgetToNum(a.budget_range||a.project_budget));
+  rows.innerHTML = sorted.map(l=>{
+    const sc=+(l.lead_score||0); const bd=l.budget_range||l.project_budget||'TBD';
+    return `<div class="pipeline-row"><div style="flex:1;min-width:0"><div class="pipeline-company">${l.company||'—'}</div><div class="pipeline-industry">${l.industry||''}</div></div><span class="status-badge ${stClass(l.status)}">${l.status}</span><span class="lead-score-pill ${scoreClass(sc)}" style="font-size:.7rem">${scoreLbl(sc)}</span><div class="pipeline-value">${bd}</div><button class="btn btn-ghost btn-sm" onclick="viewLead('${l.id}')">View →</button></div>`;
+  }).join('');
+  if (bars) {
+    const stages=['New','Contacted','Qualified','Proposal'];
+    const maxV=Math.max(...stages.map(s=>open.filter(l=>l.status===s).reduce((sum,l)=>sum+budgetToNum(l.budget_range||l.project_budget),0)),1);
+    bars.innerHTML=stages.map(stage=>{
+      const val=open.filter(l=>l.status===stage).reduce((s,l)=>s+budgetToNum(l.budget_range||l.project_budget),0);
+      const cnt=open.filter(l=>l.status===stage).length; const pct=Math.round((val/maxV)*100);
+      return `<div><div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:.3rem"><span style="color:var(--text-dim)">${stage} <span style="color:var(--text-dimmer)">(${cnt})</span></span><span style="color:var(--gold);font-weight:600">${fmt(val)}</span></div><div style="height:6px;background:var(--glass-border);border-radius:3px;overflow:hidden"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));border-radius:3px;transition:width .5s"></div></div></div>`;
+    }).join('');
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   ANALYTICS
+══════════════════════════════════════════════════ */
+function renderAnalytics() {
+  const leads=CACHE.leads; const industries={},budgets={};
+  leads.forEach(l=>{
+    const ind=l.industry||'Other'; industries[ind]=(industries[ind]||0)+1;
+    const bud=l.budget_range||l.project_budget||'Unknown'; budgets[bud]=(budgets[bud]||0)+1;
+  });
+  const indEl=document.getElementById('industryBreakdown');
+  if(indEl) indEl.innerHTML=Object.entries(industries).sort((a,b)=>b[1]-a[1]).map(([ind,cnt])=>`<div class="card" style="padding:.75rem 1.1rem;text-align:center;min-width:100px"><div style="font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:800;color:var(--gold)">${cnt}</div><div style="font-size:.72rem;color:var(--text-dim)">${ind}</div></div>`).join('')||'<p style="color:var(--text-dimmer)">No data yet.</p>';
+  const budEl=document.getElementById('budgetBreakdown');
+  if(budEl){
+    const total=Math.max(leads.length,1);
+    budEl.innerHTML=Object.entries(budgets).sort((a,b)=>b[1]-a[1]).map(([bud,cnt])=>{
+      const pct=Math.round((cnt/total)*100);
+      return `<div><div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:.25rem"><span style="color:var(--text-dim)">${bud}</span><span style="color:var(--gold)">${cnt} (${pct}%)</span></div><div style="height:5px;background:var(--glass-border);border-radius:3px;overflow:hidden"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--gold-dark),var(--gold));border-radius:3px"></div></div></div>`;
+    }).join('')||'<p style="color:var(--text-dimmer)">No data yet.</p>';
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   ACTIVITY (Supabase activity_log table)
+══════════════════════════════════════════════════ */
+async function addActivity(icon, title, sub) {
+  const { error } = await SB.db('activity_log').insert({ icon, title, sub });
+  if (!error) {
+    CACHE.activity.unshift({ icon, title, sub, created_at: new Date().toISOString() });
+    if (CACHE.activity.length > 60) CACHE.activity.pop();
+    renderActivity();
+  }
+}
+
+function renderActivity() {
+  const el   = document.getElementById('activityFeed');
+  const last = document.getElementById('lastActivityTime');
+  if (!el) return;
+  if (last && CACHE.activity.length) last.textContent = 'Last: '+timeAgo(CACHE.activity[0].created_at);
+  if (!CACHE.activity.length) {
+    el.innerHTML='<div class="empty-state"><div class="empty-state-icon">📡</div><p>No activity yet. Submit a lead or complete the onboarding quiz.</p></div>'; return;
+  }
+  el.innerHTML=CACHE.activity.slice(0,12).map(a=>`<div class="act-row"><div class="act-icon">${a.icon}</div><div style="flex:1;min-width:0"><div class="act-title">${a.title}</div><div class="act-sub">${a.sub||''}</div></div><span class="act-time">${timeAgo(a.created_at)}</span></div>`).join('');
+}
+
+/* ══════════════════════════════════════════════════
+   CHARTS
+══════════════════════════════════════════════════ */
+function buildLeadData() {
+  const buckets=Array(8).fill(0);
+  CACHE.leads.forEach(l=>{ const wk=Math.min(7,Math.floor((Date.now()-new Date(l.created_at||0))/604800000)); buckets[7-wk]++; });
+  return buckets;
+}
+function buildRevData() {
+  const base=Math.max(CACHE.leads.length*14000,1000);
+  return [.2,.25,.3,.38,.45,.55,.65,.78,.88,1,1.15,1.3].map(m=>Math.round(base*m));
+}
+function renderCharts() {
+  drawLineChart('chartLeads', buildLeadData(),'#4A9EFF');
+  const pp=[0]; CACHE.leads.forEach(l=>pp.push((pp[pp.length-1]||0)+Math.round(budgetToNum(l.budget_range||l.project_budget)/1000)));
+  while(pp.length<8)pp.push(pp[pp.length-1]);
+  drawLineChart('chartPipeline', pp.slice(0,8),'#C9A84C');
+}
+
+/* ══════════════════════════════════════════════════
+   SMS LOG (Supabase)
+══════════════════════════════════════════════════ */
+function renderSMSLog() {
+  const el=document.getElementById('smsLogBody');
+  if(!el) return;
+  if(!CACHE.smslog.length){ el.innerHTML='<div class="empty-state"><div class="empty-state-icon">📋</div><p>No SMS sent yet.</p></div>'; return; }
+  el.innerHTML=CACHE.smslog.slice(0,50).map(item=>`<div class="sms-log-item"><div><span class="sms-log-status ${item.status}">${item.status}</span><div class="sms-log-time" style="margin-top:.3rem">${timeAgo(item.created_at)}</div></div><div class="sms-log-msg">${item.preview||''}</div></div>`).join('');
+}
+
+async function clearSMSLog() {
+  if(!confirm('Clear SMS log in Supabase?')) return;
+  await SB.db('sms_log').gt('id','00000000-0000-0000-0000-000000000000').delete();
+  CACHE.smslog=[]; renderSMSLog();
+}
+
+/* ══════════════════════════════════════════════════
+   TEXTBEE — stored in Supabase admin_settings
+══════════════════════════════════════════════════ */
+async function loadTextBeeConfig() {
+  const { data } = await SB.db('admin_settings').eq('key','textbee').single().get();
+  const tb = data?.value || {};
+  CACHE.tb = tb;
+  if (document.getElementById('tb-api-key'))   document.getElementById('tb-api-key').value   = tb.apiKey  || '';
+  if (document.getElementById('tb-device-id')) document.getElementById('tb-device-id').value = tb.deviceId|| '';
+  if (document.getElementById('tb-phone'))     document.getElementById('tb-phone').value     = tb.phone   || '';
+  if (document.getElementById('tb-sender'))    document.getElementById('tb-sender').value    = tb.sender  || 'Apex AI Launch';
+  updateTBStatus();
+  const stEl = document.getElementById('settingsTBStatus');
+  if (stEl) stEl.textContent = (tb.apiKey && tb.deviceId) ? '✓ Configured' : 'Not configured';
+}
+
+async function saveTextBee() {
+  const tb = {
+    apiKey:   document.getElementById('tb-api-key')?.value.trim(),
+    deviceId: document.getElementById('tb-device-id')?.value.trim(),
+    phone:    document.getElementById('tb-phone')?.value.trim(),
+    sender:   document.getElementById('tb-sender')?.value.trim() || 'Apex AI Launch'
+  };
+  // Upsert into admin_settings
+  const existing = await SB.db('admin_settings').eq('key','textbee').single().get();
+  let error;
+  if (existing.data) {
+    ({ error } = await SB.db('admin_settings').eq('key','textbee').update({ value: tb, updated_at: new Date().toISOString() }));
+  } else {
+    ({ error } = await SB.db('admin_settings').insert({ key:'textbee', value: tb }));
+  }
+  if (error) { const s=document.getElementById('tbSaveStatus'); if(s){s.style.color='var(--danger)';s.textContent='Error: '+error;} return; }
+  CACHE.tb = tb;
+  // Also keep local fallback for non-admin pages
+  localStorage.setItem('al_textbee', JSON.stringify(tb));
+  updateTBStatus();
+  showSMSPreview('lead');
+  const s=document.getElementById('tbSaveStatus');
+  if(s){s.style.color='var(--success)';s.textContent='✓ Saved to Supabase';setTimeout(()=>s.textContent='',4000);}
+  await addActivity('📱','TextBee credentials saved','SMS notifications active');
+  const stEl=document.getElementById('settingsTBStatus');
+  if(stEl) stEl.textContent=(tb.apiKey&&tb.deviceId)?'✓ Configured':'Not configured';
+}
+
+async function clearTextBee() {
+  if(!confirm('Clear TextBee config?')) return;
+  await SB.db('admin_settings').eq('key','textbee').update({ value:{}, updated_at: new Date().toISOString() });
+  CACHE.tb={};
+  ['tb-api-key','tb-device-id','tb-phone','tb-sender'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  localStorage.removeItem('al_textbee');
+  updateTBStatus();
+}
+
+function updateTBStatus() {
+  const ok = !!(CACHE.tb?.apiKey && CACHE.tb?.deviceId && CACHE.tb?.phone);
+  const dot=document.getElementById('tbDot'); const label=document.getElementById('tbLabel');
+  const navDot=document.getElementById('tbNavDot'); const navLbl=document.getElementById('tbLiveStatus');
+  if(dot) dot.style.background=ok?'var(--success)':'var(--danger)';
+  if(label) label.textContent=ok?'✓ Configured — SMS notifications active':'Not configured — enter credentials below';
+  if(navDot) navDot.style.background=ok?'var(--success)':'var(--danger)';
+  if(navLbl) navLbl.innerHTML=`<div style="width:6px;height:6px;border-radius:50%;background:${ok?'var(--success)':'var(--danger)'}"></div><span>${ok?'SMS Active':'SMS Off'}</span>`;
+}
+
+function showSMSPreview(type) {
+  const el=document.getElementById('smsPreview'); if(!el) return;
+  const phone=CACHE.tb?.phone||'+44 7XXX XXXXXX';
+  document.getElementById('prev-lead-btn').style.cssText=type==='lead'?'border-color:var(--gold);color:var(--gold)':'';
+  document.getElementById('prev-ob-btn').style.cssText=type==='ob'?'border-color:var(--gold);color:var(--gold)':'';
+  if(type==='lead'){
+    el.textContent=`📲 TO: ${phone}\n\n🔔 NEW LEAD — APEX AI LAUNCH\n\nCompany: Hartley Medical Group\nContact: Dr. James Hartley\nEmail: j.hartley@hartleymed.co.uk\nIndustry: Healthcare\nBudget: £150K+\nTimeline: Immediately\nScore: 92/100 — HIGH PRIORITY ⭐\n\nProject Goals:\n→ Automate compliance workflows\n→ Patient intake AI system\n→ EMR integration layer\n\nSource: Contact Form\napexlaunch.systems/admin`;
+  } else {
+    el.textContent=`📲 TO: ${phone}\n\n🎯 AI ONBOARDING COMPLETE\n⭐ HIGH PRIORITY — Score: 91/100\n\nCompany: NovaCare Health\nIndustry: Healthcare\nSize: 101–500\n\n💷 BUDGET: £50K–£150K\n💷 MONTHLY COSTS: £50K–£200K/mo\n⏱ TIMELINE: Immediately\n\n🔥 CHALLENGES:\n"Compliance reporting takes 40+ hrs/week"\n\n🎯 WANTS: Workflow Automation, Compliance AI\n⚡ INEFFICIENCIES: Manual Reporting\n\n⬡ AI RECOMMENDATIONS:\n→ Deploy Private Healthcare AI Platform\n→ Compliance workflow automation\n→ EMR/EHR intelligence integration\n\napexlaunch.systems/admin`;
+  }
+}
+
+async function sendSMS(to, message, logPreview) {
+  const tb=CACHE.tb;
+  if(!tb?.apiKey||!tb?.deviceId||!to) return false;
+  try {
+    const res=await fetch(`https://api.textbee.dev/api/v1/gateway/devices/${tb.deviceId}/send-sms`,{
+      method:'POST', headers:{'x-api-key':tb.apiKey,'Content-Type':'application/json'},
+      body:JSON.stringify({recipients:[to],message})
+    });
+    const ok=res.ok;
+    await SB.db('sms_log').insert({status:ok?'sent':'failed',recipient:to,preview:(logPreview||message).slice(0,100)});
+    CACHE.smslog.unshift({status:ok?'sent':'failed',recipient:to,preview:(logPreview||message).slice(0,100),created_at:new Date().toISOString()});
+    return ok;
+  } catch(e) {
+    await SB.db('sms_log').insert({status:'failed',recipient:to||'unknown',preview:(logPreview||message||'').slice(0,100)+' ERR:'+e.message});
+    return false;
+  }
+}
+
+async function sendTestSMS() {
+  const tb=CACHE.tb;
+  if(!tb?.apiKey||!tb?.deviceId||!tb?.phone){alert('Save your TextBee config first.');return;}
+  const btn=event.target; btn.textContent='⏳ Sending...'; btn.disabled=true;
+  const ok=await sendSMS(tb.phone,'✅ APEX AI LAUNCH TEST\n\nTextBee SMS integration is working.\n\nYou\'ll receive instant alerts for:\n→ New contact form submissions\n→ AI onboarding completions\n→ High priority leads (80+)\n\napexlaunch.systems/admin','Test SMS');
+  btn.textContent=ok?'✓ Sent!':'✗ Failed — check credentials';
+  btn.style.background=ok?'rgba(61,214,140,.15)':'rgba(255,77,109,.15)';
+  btn.style.color=ok?'var(--success)':'var(--danger)';
+  setTimeout(()=>{btn.textContent='📤 Send Test SMS';btn.disabled=false;btn.style.background='';btn.style.color='';},4000);
+}
+
+async function sendSMSLead(lead) {
+  const tb=CACHE.tb; if(!tb?.apiKey||!tb?.deviceId||!tb?.phone) return;
+  if(!document.getElementById('trig-lead')?.checked) return;
+  const sc=+(lead.lead_score||0);
+  const goals=lead.project_details||lead.project_goals||lead.message||'Not specified';
+  const msg=`🔔 NEW LEAD — APEX AI LAUNCH${sc>=80?'\n⭐ HIGH PRIORITY':''}\n\nCompany: ${lead.company||'—'}\nContact: ${lead.name||lead.full_name||'—'}\nEmail: ${lead.email||'—'}\nPhone: ${lead.phone||'—'}\nIndustry: ${lead.industry||lead.business_type||'—'}\nSize: ${lead.company_size||'—'}\nBudget: ${lead.budget_range||lead.project_budget||'—'}\nTimeline: ${lead.urgency||'—'}\nScore: ${sc}/100\n\nProject Goals:\n${goals.slice(0,200)}\n\nSource: ${lead.source||'Contact Form'}\napexlaunch.systems/admin`;
+  await sendSMS(tb.phone, msg, `New lead: ${lead.company} · ${lead.budget_range||lead.project_budget} · Score ${sc}`);
+  if(sc>=80&&document.getElementById('trig-high')?.checked){
+    await sendSMS(tb.phone,`🚨 HIGH PRIORITY LEAD\n\n${lead.company} scored ${sc}/100\nBudget: ${lead.budget_range||lead.project_budget}\nTimeline: ${lead.urgency||'—'}\n\nRespond ASAP.\napexlaunch.systems/admin`,`HIGH PRIORITY: ${lead.company}`);
+  }
+}
+
+async function sendSMSOB(ob) {
+  const tb=CACHE.tb; if(!tb?.apiKey||!tb?.deviceId||!tb?.phone) return;
+  if(!document.getElementById('trig-ob')?.checked) return;
+  const sc=+(ob.lead_score||0);
+  const recs=(ob.ai_recommendations||'').split('\n').filter(Boolean).slice(0,4).map(r=>'→ '+r).join('\n');
+  const msg=`🎯 AI ONBOARDING COMPLETE${sc>=80?'\n⭐ HIGH PRIORITY':''}\nScore: ${sc}/100\n\nCompany: ${ob.company_name||'—'}\nContact: ${ob.contact_name||'—'}\nEmail: ${ob.contact_email||'—'}\nIndustry: ${ob.industry||'—'}\nSize: ${ob.company_size||'—'}\n\n💷 BUDGET: ${ob.budget_range||'—'}\n💷 MONTHLY COSTS: ${ob.monthly_operational_costs||'—'}\n⏱ TIMELINE: ${ob.urgency_timeline||'—'}\n\n🔥 CHALLENGES:\n${(ob.operational_challenges||'—').slice(0,180)}\n\n📋 STACK: ${(ob.software_stack||'—').slice(0,80)}\n⚡ INEFFICIENCIES: ${ob.biggest_inefficiencies||'—'}\n🎯 WANTS: ${ob.desired_ai_capabilities||'—'}\n\n⬡ AI RECOMMENDATIONS:\n${recs||'See admin portal'}\n\napexlaunch.systems/admin`;
+  await sendSMS(tb.phone, msg, `Onboarding: ${ob.company_name} · ${ob.budget_range} · Score ${sc}`);
+  if(sc>=80&&document.getElementById('trig-high')?.checked){
+    await sendSMS(tb.phone,`🚨 HIGH PRIORITY PROSPECT\n\n${ob.company_name} scored ${sc}/100\nBudget: ${ob.budget_range}\nCosts: ${ob.monthly_operational_costs||'—'}\nTimeline: ${ob.urgency_timeline||'—'}\n\nFull assessment in admin portal.\napexlaunch.systems/admin`,`HIGH PRIORITY OB: ${ob.company_name}`);
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   SETTINGS
+══════════════════════════════════════════════════ */
+async function exportData() {
+  const data={leads:CACHE.leads,onboarding:CACHE.obs,exported:new Date().toISOString(),version:'Apex AI Launch v3 + Supabase'};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='apexlaunch-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+}
+
+async function seedDemoData() {
+  const now=new Date().toISOString();
+  const leads=[
+    {name:'Dr. James Hartley',company:'Hartley Medical Group',email:'j.hartley@hartleymed.co.uk',phone:'+44 7700 123456',industry:'Healthcare',company_size:'101–500',project_details:'Compliance reporting takes 40+ hours weekly. Patient intake is manual and error-prone.',budget_range:'£150K+',urgency:'Immediately',lead_score:92,status:'Qualified',source:'Onboarding Quiz',created_at:new Date(Date.now()-3*86400000).toISOString()},
+    {name:'Sarah Clifton',company:'Clifton & Partners LLP',email:'s.clifton@clifton-law.co.uk',phone:'+44 7700 234567',industry:'Legal',company_size:'26–100',project_details:'Document management is manual. Need a full legal AI operational platform.',budget_range:'£50K–£150K',urgency:'1–3 Months',lead_score:88,status:'Proposal',source:'Contact Form',created_at:new Date(Date.now()-6*86400000).toISOString()},
+    {name:'Marcus Reid',company:'Meridian Capital',email:'m.reid@meridiancap.com',phone:'+44 7700 345678',industry:'Private Equity',company_size:'26–100',project_details:'Portfolio reporting across 14 companies is entirely manual. LP reports take 3 weeks.',budget_range:'£500K+',urgency:'Immediately',lead_score:95,status:'Qualified',source:'Onboarding Quiz',created_at:new Date(Date.now()-8*86400000).toISOString()},
+    {name:'Rachel Torres',company:'Vantage Compliance',email:'r.torres@vantage.co.uk',phone:'+44 7700 456789',industry:'Compliance',company_size:'6–25',project_details:'Monitoring regulatory changes for 40+ clients manually.',budget_range:'£10K–£50K',urgency:'3–6 Months',lead_score:71,status:'New',source:'Contact Form',created_at:new Date(Date.now()-86400000).toISOString()}
+  ];
+  const obs=[
+    {company_name:'NovaCare Health',industry:'Healthcare',operational_challenges:'Compliance reporting takes 40+ hours/week. Patient intake is manual.',company_size:'101–500',software_stack:'Epic EMR, Microsoft 365',desired_ai_capabilities:'Workflow Automation, Compliance AI',biggest_inefficiencies:'Manual Reporting',monthly_operational_costs:'£50K–£200K/month',urgency_timeline:'Immediately',budget_range:'£50K–£150K',contact_name:'Dr. Priya Nair',contact_email:'p.nair@novacare.nhs.uk',ai_recommendations:'Deploy Private Healthcare AI Platform\nCompliance workflow automation\nEMR/EHR connectivity layer',lead_score:91,status:'New',created_at:new Date(Date.now()-2*86400000).toISOString()}
+  ];
+  const acts=[
+    {icon:'🚨',title:'HIGH PRIORITY: Meridian Capital scored 95',sub:'Private Equity · £500K+ · Immediately',created_at:new Date(Date.now()-3600000).toISOString()},
+    {icon:'🎯',title:'Onboarding: NovaCare Health',sub:'Healthcare · Score 91 · £50K–£150K',created_at:new Date(Date.now()-2*3600000).toISOString()},
+    {icon:'✅',title:'Lead qualified: Hartley Medical Group',sub:'Status → Qualified',created_at:new Date(Date.now()-5*3600000).toISOString()}
+  ];
+  const [r1,r2,r3]=await Promise.all([
+    SB.db('leads').insert(leads),
+    SB.db('onboarding_submissions').insert(obs),
+    SB.db('activity_log').insert(acts)
+  ]);
+  const errors=[r1,r2,r3].filter(r=>r.error).map(r=>r.error);
+  const s=document.getElementById('seedStatus');
+  if(errors.length){ if(s){s.style.color='var(--danger)';s.textContent='Error: '+errors.join(', ');} return; }
+  if(s){s.style.color='var(--success)';s.textContent='✓ Demo data loaded in Supabase — refreshing...';setTimeout(()=>s.textContent='',5000);}
+  await refreshAll();
+}
+
+async function clearAllData() {
+  if(!confirm('Delete ALL leads, onboarding submissions, and activity from Supabase? Cannot be undone.')) return;
+  await Promise.all([
+    SB.db('leads').gt('lead_score','-1').delete(),
+    SB.db('onboarding_submissions').gt('lead_score','-1').delete(),
+    SB.db('activity_log').gt('id','00000000-0000-0000-0000-000000000000').delete()
+  ]);
+  CACHE.leads=[];CACHE.obs=[];CACHE.activity=[];
+  refreshAll();
+}
+
+async function logout() {
+  if(confirm('Log out?')){ await SB.Auth.signOut(); window.location.href='admin-login.html'; }
+}
+
+/* ══════════════════════════════════════════════════
+   GLOBAL AL — used by contact form + onboarding
+══════════════════════════════════════════════════ */
+window.AL = {
+  onNewLead: async (lead) => {
+    lead.created_at = new Date().toISOString();
+    lead.source = lead.source || 'Contact Form';
+    const { data, error } = await SB.db('leads').insert(lead);
+    if (!error && data) {
+      CACHE.leads.unshift(data);
+      set('nb-leads', CACHE.leads.length);
+      await addActivity('📩','New lead: '+(lead.company||'Unknown'),(lead.industry||'')+' · '+(lead.budget_range||'')+' · Score '+(lead.lead_score||0));
+      await sendSMSLead(lead);
+    }
+  },
+  onNewOB: async (ob) => {
+    ob.created_at = new Date().toISOString();
+    const { data, error } = await SB.db('onboarding_submissions').insert(ob);
+    if (!error && data) {
+      CACHE.obs.unshift(data);
+      set('nb-ob', CACHE.obs.length);
+      await addActivity('🎯','Onboarding: '+(ob.company_name||'Unknown'),'Score: '+(ob.lead_score||0)+' · '+(ob.budget_range||'')+' · '+(ob.urgency_timeline||''));
+      await sendSMSOB(ob);
+    }
+  }
+};
+</script>
+</body>
+</html>

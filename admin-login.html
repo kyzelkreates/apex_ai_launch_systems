@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="theme-color" content="#020204"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Admin Access — Apex AI Launch Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    body { display:flex; align-items:center; justify-content:center; min-height:100vh; background:var(--black); overflow:hidden; }
+    .login-bg { position:fixed; inset:0; z-index:0; }
+    .login-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(201,168,76,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.03) 1px,transparent 1px); background-size:72px 72px; }
+    .login-glow { position:absolute; width:600px; height:600px; background:radial-gradient(circle,rgba(201,168,76,.08),transparent 60%); top:50%; left:50%; transform:translate(-50%,-50%); border-radius:50%; filter:blur(80px); }
+    .login-wrap { position:relative; z-index:1; width:100%; max-width:440px; padding:2rem; }
+    .login-logo { text-align:center; margin-bottom:2.5rem; }
+    .login-logo .logo-mark { width:52px; height:52px; font-size:1.4rem; margin:0 auto 1rem; }
+    .login-box { background:rgba(12,12,20,.95); border:1px solid var(--border); border-radius:20px; padding:2.5rem; box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 60px rgba(201,168,76,.05); }
+    .login-box h2 { text-align:center; margin-bottom:.4rem; font-size:1.4rem; }
+    .login-box .subtitle { text-align:center; font-size:.85rem; color:var(--text-dimmer); margin-bottom:2rem; }
+    .login-fields { display:flex; flex-direction:column; gap:1rem; }
+    .login-field label { display:block; font-size:.78rem; font-weight:600; color:var(--text-dim); margin-bottom:.4rem; letter-spacing:.04em; }
+    .login-field input { width:100%; background:rgba(255,255,255,.04); border:1px solid var(--glass-border); border-radius:9px; padding:.85rem 1rem; color:var(--text); font-size:.95rem; font-family:'Inter',sans-serif; outline:none; transition:border-color .2s; box-sizing:border-box; }
+    .login-field input:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,168,76,.08); }
+    .login-field input::placeholder { color:var(--text-dimmer); }
+    .login-error { min-height:1.4em; font-size:.82rem; text-align:center; margin-top:.5rem; }
+    .sb-badge { display:flex; align-items:center; justify-content:center; gap:.45rem; font-size:.7rem; color:var(--text-dimmer); margin-top:1.5rem; }
+    .sb-badge span { color:var(--gold); font-weight:600; }
+    canvas#loginCanvas { position:absolute; inset:0; opacity:.18; pointer-events:none; }
+    /* Setup-only styles */
+    .setup-note { background:rgba(201,168,76,.06); border:1px solid rgba(201,168,76,.18); border-radius:10px; padding:.85rem 1rem; font-size:.82rem; color:var(--text-dim); line-height:1.65; margin-bottom:1.25rem; }
+    .setup-note strong { color:var(--gold); }
+    @media(max-width:480px) { .login-wrap{padding:1rem} .login-box{padding:1.75rem 1.25rem} }
+  </style>
+</head>
+<body>
+<div class="login-bg">
+  <div class="login-grid"></div>
+  <div class="login-glow"></div>
+  <canvas id="loginCanvas"></canvas>
+</div>
+
+<div class="login-wrap">
+  <div class="login-logo">
+    <div class="logo-mark">A</div>
+    <div style="display:flex;align-items:center;justify-content:center">
+      <span class="logo-apex">APEX AI</span><span class="logo-launch">LAUNCH</span>
+    </div>
+    <div style="font-size:.62rem;color:var(--text-dimmer);letter-spacing:.2em;text-transform:uppercase;margin-top:3px">ADMIN PORTAL</div>
+  </div>
+
+  <!-- ── FIRST-TIME SETUP ── -->
+  <div class="login-box" id="setupBox" style="display:none">
+    <h2>Create Admin Account</h2>
+    <p class="subtitle">First-time setup — runs once only</p>
+    <div class="setup-note">
+      <strong>Welcome to Apex AI Launch Admin.</strong><br/>
+      Set your credentials below. After this you'll always land on the normal login screen.
+    </div>
+    <div class="login-fields">
+      <div class="login-field">
+        <label>Your Name</label>
+        <input type="text" id="setup-name" placeholder="e.g. Kyzel" autocomplete="name"/>
+      </div>
+      <div class="login-field">
+        <label>Admin Email</label>
+        <input type="email" id="setup-email" placeholder="you@yourdomain.com" autocomplete="email"/>
+      </div>
+      <div class="login-field">
+        <label>Password</label>
+        <input type="password" id="setup-pass" placeholder="Choose a strong password" autocomplete="new-password"/>
+      </div>
+      <div class="login-field">
+        <label>Confirm Password</label>
+        <input type="password" id="setup-pass2" placeholder="Repeat password" autocomplete="new-password" onkeydown="if(event.key==='Enter')doSetup()"/>
+      </div>
+      <button class="btn btn-gold btn-block" style="margin-top:.5rem" id="setupBtn" onclick="doSetup()">
+        Create Account & Enter →
+      </button>
+      <div class="login-error" id="setupError"></div>
+    </div>
+    <div class="sb-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M2 12L12 2L22 12L12 22L2 12Z" fill="rgba(201,168,76,.4)"/></svg>
+      Secured by <span>Supabase Auth</span>
+    </div>
+  </div>
+
+  <!-- ── NORMAL LOGIN ── -->
+  <div class="login-box" id="loginBox" style="display:none">
+    <h2>Admin Access</h2>
+    <p class="subtitle">Apex AI Launch Systems — Secure Portal</p>
+    <div class="login-fields">
+      <div class="login-field">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="admin@yourdomain.com" autocomplete="email"/>
+      </div>
+      <div class="login-field">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="Your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+      </div>
+      <button class="btn btn-gold btn-block" style="margin-top:.5rem" id="loginBtn" onclick="doLogin()">
+        Access Portal →
+      </button>
+      <div class="login-error" id="loginError"></div>
+    </div>
+    <div class="sb-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M2 12L12 2L22 12L12 22L2 12Z" fill="rgba(201,168,76,.4)"/></svg>
+      Secured by <span>Supabase Auth</span>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:1.25rem;font-size:.72rem;color:var(--text-dimmer)">
+    <a href="index.html" style="color:var(--text-dimmer)">← Back to Website</a>
+  </div>
+</div>
+
+<script src="lib/supabase.js"></script>
+<script>
+/* ── SETUP FLAG — stored locally after first-time account creation ── */
+const SETUP_KEY = 'al_admin_setup_done';
+
+(async function init() {
+  // If already have a valid session → go straight to admin
+  if (SB.Auth.isValid()) { window.location.href = 'admin.html'; return; }
+
+  // Try silent token refresh (returning user whose token expired)
+  const refreshed = await SB.Auth.refresh();
+  if (refreshed) { window.location.href = 'admin.html'; return; }
+
+  // Decide which screen to show
+  const setupDone = localStorage.getItem(SETUP_KEY) === '1';
+  if (setupDone) {
+    showLoginBox();
+  } else {
+    showSetupBox();
+  }
+})();
+
+function showSetupBox() {
+  document.getElementById('setupBox').style.display = 'block';
+  document.getElementById('loginBox').style.display = 'none';
+  document.getElementById('setup-name').focus();
+}
+
+function showLoginBox() {
+  document.getElementById('loginBox').style.display = 'block';
+  document.getElementById('setupBox').style.display = 'none';
+  // Pre-fill email if saved
+  const saved = localStorage.getItem('al_admin_email');
+  if (saved) document.getElementById('login-email').value = saved;
+  document.getElementById('login-pass').focus();
+}
+
+/* ── FIRST-TIME SETUP ── */
+async function doSetup() {
+  const name  = document.getElementById('setup-name').value.trim();
+  const email = document.getElementById('setup-email').value.trim();
+  const pass  = document.getElementById('setup-pass').value;
+  const pass2 = document.getElementById('setup-pass2').value;
+  const err   = document.getElementById('setupError');
+  const btn   = document.getElementById('setupBtn');
+
+  err.textContent = '';
+  if (!name)         { showSetupError('Please enter your name.'); return; }
+  if (!email)        { showSetupError('Please enter your email address.'); return; }
+  if (pass.length < 6) { showSetupError('Password must be at least 6 characters.'); return; }
+  if (pass !== pass2)  { showSetupError('Passwords do not match.'); return; }
+
+  btn.textContent = 'Creating account...';
+  btn.disabled = true;
+
+  // Sign up via Supabase Auth
+  const res = await fetch(`${SB.SUPABASE_URL}/auth/v1/signup`, {
+    method: 'POST',
+    headers: { 'apikey': SB.SUPABASE_ANON, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password: pass, data: { full_name: name } })
+  });
+  const data = await res.json();
+
+  // Handle: email confirmation required
+  if (data.id && !data.access_token) {
+    // Account created but needs email confirmation
+    // Save credentials locally so they can log in after confirming
+    localStorage.setItem(SETUP_KEY, '1');
+    localStorage.setItem('al_admin_email', email);
+    localStorage.setItem('al_admin_name', name);
+    showSetupError('');
+    const errEl = document.getElementById('setupError');
+    errEl.style.color = 'var(--gold)';
+    errEl.textContent = '✓ Account created — check your email to confirm, then log in.';
+    btn.textContent = 'Account Created ✓';
+    setTimeout(() => showLoginBox(), 3000);
+    return;
+  }
+
+  // Handle: auto-confirmed (mailer_autoconfirm = true) — we get a token immediately
+  if (data.access_token) {
+    SB.Auth._setSession(data);
+    localStorage.setItem(SETUP_KEY, '1');
+    localStorage.setItem('al_admin_email', email);
+    localStorage.setItem('al_admin_name', name);
+    const errEl = document.getElementById('setupError');
+    errEl.style.color = 'var(--success)';
+    errEl.textContent = '✓ Account created — entering portal...';
+    setTimeout(() => window.location.href = 'admin.html', 600);
+    return;
+  }
+
+  // Error from Supabase
+  const msg = data.msg || data.message || data.error_description || JSON.stringify(data);
+  showSetupError(msg.includes('already registered') ? 'This email is already registered. Loading login screen...' : 'Error: ' + msg);
+
+  // If already registered — treat as setup done, show login
+  if (msg.includes('already registered')) {
+    localStorage.setItem(SETUP_KEY, '1');
+    localStorage.setItem('al_admin_email', email);
+    localStorage.setItem('al_admin_name', name);
+    setTimeout(() => showLoginBox(), 2000);
+    return;
+  }
+
+  btn.textContent = 'Create Account & Enter →';
+  btn.disabled = false;
+}
+
+function showSetupError(msg) {
+  const el = document.getElementById('setupError');
+  el.style.color = 'var(--danger)';
+  el.textContent = msg;
+}
+
+/* ── NORMAL LOGIN ── */
+async function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  const err   = document.getElementById('loginError');
+  const btn   = document.getElementById('loginBtn');
+
+  if (!email || !pass) { showLoginError('Please enter your email and password.'); return; }
+
+  btn.textContent = 'Authenticating...';
+  btn.disabled = true;
+  err.textContent = '';
+
+  const { user, error } = await SB.Auth.signIn(email, pass);
+
+  if (error) {
+    showLoginError('Invalid credentials. Please try again.');
+    btn.textContent = 'Access Portal →';
+    btn.disabled = false;
+    document.getElementById('login-pass').value = '';
+    return;
+  }
+
+  const displayName = user.user_metadata?.full_name || localStorage.getItem('al_admin_name') || user.email?.split('@')[0] || 'Admin';
+  localStorage.setItem('al_admin_name', displayName);
+  localStorage.setItem('al_admin_email', user.email);
+
+  const errEl = document.getElementById('loginError');
+  errEl.style.color = 'var(--success)';
+  errEl.textContent = '✓ Authenticated — loading portal...';
+  setTimeout(() => window.location.href = 'admin.html', 500);
+}
+
+function showLoginError(msg) {
+  const el = document.getElementById('loginError');
+  el.style.color = 'var(--danger)';
+  el.textContent = msg;
+}
+
+/* ── CANVAS ── */
+const c = document.getElementById('loginCanvas');
+const ctx = c.getContext('2d');
+let nodes = [];
+function resize() { c.width = window.innerWidth; c.height = window.innerHeight; }
+function init() { nodes = Array.from({length:40},()=>({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5})); }
+function draw() {
+  ctx.clearRect(0,0,c.width,c.height);
+  nodes.forEach((a,i) => {
+    nodes.slice(i+1).forEach(b => {
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<160){ctx.beginPath();ctx.strokeStyle=`rgba(201,168,76,${(1-d/160)*.1})`;ctx.lineWidth=.6;ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+    });
+    ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fillStyle='rgba(201,168,76,.3)';ctx.fill();
+    a.x+=a.vx;a.y+=a.vy;
+    if(a.x<0||a.x>c.width)a.vx*=-1;if(a.y<0||a.y>c.height)a.vy*=-1;
+  });
+  requestAnimationFrame(draw);
+}
+window.addEventListener('resize',()=>{ resize(); init(); });
+resize(); init(); draw();
+</script>
+</body>
+</html>

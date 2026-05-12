@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="theme-color" content="#020204"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Industries — Apex AI Launch Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .ind-detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+    .ind-detail-card h3{margin-bottom:.75rem;font-size:1.15rem}
+    .ind-detail-card p{font-size:.875rem;margin-bottom:1rem}
+    .ind-detail-card ul{list-style:none;margin-bottom:1.25rem}
+    .ind-detail-card ul li{font-size:.82rem;color:var(--text-dim);padding:.3rem 0 .3rem 1.1rem;position:relative;border-bottom:1px solid var(--border-subtle)}
+    .ind-detail-card ul li:last-child{border:none}
+    .ind-detail-card ul li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-size:.75rem}
+    @media(max-width:900px){.ind-detail-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-mark">A</div><span class="logo-apex">APEX AI</span><span class="logo-launch">LAUNCH</span><span class="logo-sys">SYSTEMS</span></a>
+    <div class="nav-links"><a href="solutions.html">Solutions</a><a href="industries.html" class="active">Industries</a><a href="enterprise.html">Enterprise</a><a href="ai-infrastructure.html">AI Infrastructure</a><div class="nav-divider"></div><a href="about.html">About</a><a href="contact.html" class="nav-cta">Book Consultation</a></div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile" id="mobileMenu"><a href="solutions.html">Solutions</a><a href="industries.html">Industries</a><a href="about.html">About</a><a href="contact.html">Book Consultation</a></div>
+</nav>
+<section class="page-hero">
+  <div class="page-hero-bg"><div class="page-hero-grid"></div><div class="page-hero-glow"></div></div>
+  <div class="page-hero-content">
+    <div class="badge"><span class="badge-dot"></span>Who We Serve</div>
+    <h1>Built For<br/><span class="gold-text">High-Performance Organisations</span></h1>
+    <p>AI operational infrastructure deployed across the most demanding industries in the world.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="ind-detail-grid">
+      <div class="card ind-detail-card" id="healthcare"><div style="font-size:2.5rem;margin-bottom:1rem">🏥</div><h3>Healthcare</h3><p>Automate compliance monitoring, patient intake, clinical workflows, and administrative operations. Apex AI Launch connects directly with EMR/EHR systems to create a unified operational intelligence layer across your entire network.</p><ul><li>Patient intake & onboarding automation</li><li>Compliance and audit workflow management</li><li>Clinical team operational dashboards</li><li>EMR/EHR system integrations</li><li>Document processing & intelligent routing</li></ul><a href="contact.html" class="btn btn-gold btn-sm">Deploy Healthcare AI</a></div>
+      <div class="card card-gold ind-detail-card" id="legal"><div style="font-size:2.5rem;margin-bottom:1rem">⚖️</div><h3>Legal</h3><p>Transform document workflows, automate client communications, track matter progress, and give senior partners real-time visibility across the entire firm. Built for the pace and precision that legal operations demand.</p><ul><li>Matter and case workflow management</li><li>Document intelligence and drafting assistance</li><li>Client communication automation</li><li>Billing and time-tracking intelligence</li><li>Compliance and regulatory monitoring</li></ul><a href="contact.html" class="btn btn-gold btn-sm">Deploy Legal AI</a></div>
+      <div class="card ind-detail-card" id="finance"><div style="font-size:2.5rem;margin-bottom:1rem">💰</div><h3>Finance</h3><p>Automate reporting workflows, manage client intelligence, monitor for anomalies, and give finance leadership the operational clarity to make faster, better-informed decisions with confidence.</p><ul><li>Automated reporting and analytics pipelines</li><li>Client portfolio management intelligence</li><li>Risk monitoring and anomaly detection</li><li>Regulatory compliance automation</li></ul><a href="contact.html" class="btn btn-gold btn-sm">Deploy Finance AI</a></div>
+      <div class="card ind-detail-card" id="compliance"><div style="font-size:2.5rem;margin-bottom:1rem">📋</div><h3>Compliance</h3><p>Continuously monitor regulatory requirements, automate evidence collection, manage audit workflows, and turn reactive firefighting into proactive governance with AI intelligence at the core.</p><ul><li>Regulatory monitoring and alerting</li><li>Audit trail automation and management</li><li>Policy and procedure workflow systems</li><li>Risk intelligence and scoring</li></ul><a href="contact.html" class="btn btn-gold btn-sm">Deploy Compliance AI</a></div>
+      <div class="card ind-detail-card" id="recruitment"><div style="font-size:2.5rem;margin-bottom:1rem">👥</div><h3>Recruitment</h3><p>Automate candidate screening, manage pipeline workflows, provide intelligent matching, and give talent leaders the operational visibility to close faster without compromising quality.</p><ul><li>Candidate screening and scoring automation</li><li>Pipeline management and tracking</li><li>Intelligent matching and recommendation</li><li>Client and candidate communication automation</li></ul><a href="contact.html" class="btn btn-gold btn-sm">Deploy Recruitment AI</a></div>
+      <div class="card ind-detail-card" id="coaching"><div style="font-size:2.5rem;margin-bottom:1rem">🎯</div><h3>Executive Coaching</h3><p>Build white-label AI platforms that support client management, session intelligence, progress tracking, and organisational knowledge retention — letting coaches focus on transformation, not administration.</p><ul><li>Client management and engagement platforms</li><li>Session documentation and intelligence</li><li>White-label branded client environments</li><li>Progress tracking and outcome reporting</li></ul><a href="contact.html" class="btn btn-gold btn-sm">Deploy Coaching AI</a></div>
+      <div class="card ind-detail-card" id="cyber"><div style="font-size:2.5rem;margin-bottom:1rem">🔐</div><h3>Cybersecurity</h3><p>Centralise threat intelligence, automate incident workflows, manage client reporting, and give security teams the infrastructure to operate faster and with greater precision under pressure.</p><ul><li>Incident management and response workflows</li><li>Threat intelligence centralisation</li><li>Client reporting automation</li><li>Security compliance management</li></ul><a href="contact.html" class="btn btn-gold btn-sm">Deploy Security AI</a></div>
+      <div class="card ind-detail-card" id="pe"><div style="font-size:2.5rem;margin-bottom:1rem">📈</div><h3>Private Equity</h3><p>Centralise portfolio intelligence, automate LP reporting, manage deal flow, and give investment teams operational clarity across every holding — all from a single AI operational platform.</p><ul><li>Portfolio intelligence and monitoring</li><li>LP reporting automation</li><li>Deal flow management and tracking</li><li>Investment intelligence dashboards</li></ul><a href="contact.html" class="btn btn-gold btn-sm">Deploy PE AI</a></div>
+      <div class="card ind-detail-card" id="crisis"><div style="font-size:2.5rem;margin-bottom:1rem">🚨</div><h3>Crisis Management</h3><p>Centralise crisis intelligence, manage response workflows, coordinate multi-team communications, and maintain operational continuity when it matters most — built for speed and clarity under pressure.</p><ul><li>Real-time situation intelligence platforms</li><li>Multi-team coordination systems</li><li>Response workflow automation</li><li>Post-incident analysis and reporting</li></ul><a href="contact.html" class="btn btn-gold btn-sm">Deploy Crisis AI</a></div>
+      <div class="card ind-detail-card" id="luxury"><div style="font-size:2.5rem;margin-bottom:1rem">💎</div><h3>Luxury Services</h3><p>Deploy private AI systems that manage ultra-high-touch client relationships, personalise service delivery at scale, and give luxury teams the intelligence to consistently exceed expectations.</p><ul><li>High-touch client management platforms</li><li>Personalisation intelligence systems</li><li>Service delivery workflow management</li><li>White-label concierge AI environments</li></ul><a href="contact.html" class="btn btn-gold btn-sm">Deploy Luxury AI</a></div>
+    </div>
+  </div>
+</section>
+<section class="cta-section section"><div class="cta-glow"></div><div class="container text-center cta-content"><h2 class="cta-title">Don't See Your Industry?<br/><span class="gold-text">We Still Build For You.</span></h2><p class="cta-body" style="margin:0 auto 2.5rem">Apex AI Launch deploys AI operational infrastructure for any high-performance organisation that demands more than generic software.</p><div class="cta-actions" style="justify-content:center"><a href="contact.html" class="btn btn-gold btn-lg">Schedule Consultation</a></div></div></section>
+<footer class="footer"><div class="footer-grid"><div class="footer-brand"><div class="footer-logo nav-logo" style="margin-bottom:1rem"><div class="logo-mark">A</div><span class="logo-apex">APEX AI</span><span class="logo-launch">LAUNCH</span><span class="logo-sys">SYSTEMS</span></div><p>Private AI infrastructure for modern organisations.</p></div><div class="footer-col"><h5>Solutions</h5><a href="solutions.html">AI Platforms</a><a href="enterprise.html">Enterprise</a></div><div class="footer-col"><h5>Industries</h5><a href="#healthcare">Healthcare</a><a href="#legal">Legal</a><a href="#finance">Finance</a></div><div class="footer-col"><h5>Company</h5><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h5>Platform</h5><a href="security.html">Security</a><a href="pricing.html">Pricing</a></div></div><div class="footer-bottom"><span>© 2025 Apex AI Launch Systems Ltd.</span><span class="footer-tagline">Private AI Infrastructure For Modern Organisations</span></div></footer>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="theme-color" content="#020204"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Solutions — Apex AI Launch Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .sol-section{padding:5rem 2rem;border-bottom:1px solid var(--border-subtle)}
+    .sol-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1400px;margin:0 auto}
+    .sol-layout.rev .sol-text{order:2}.sol-layout.rev .sol-vis{order:1}
+    .sol-num{font-family:'Space Grotesk',sans-serif;font-size:.75rem;font-weight:800;color:var(--gold);letter-spacing:.2em;display:block;margin-bottom:.5rem}
+    .sol-text h2{margin-bottom:1rem}
+    .sol-text p{margin-bottom:1rem;font-size:.95rem}
+    .sol-list{list-style:none;margin:1.25rem 0 2rem}
+    .sol-list li{padding:.4rem 0 .4rem 1.2rem;position:relative;font-size:.875rem;color:var(--text-dim);border-bottom:1px solid var(--border-subtle)}
+    .sol-list li:last-child{border:none}
+    .sol-list li::before{content:'→';position:absolute;left:0;color:var(--gold)}
+    .sol-vis .card{height:100%;min-height:300px}
+    .sol-feat-list{display:flex;flex-direction:column;gap:.6rem;margin-top:1.25rem}
+    .sol-feat{display:flex;align-items:center;gap:.75rem;font-size:.85rem;color:var(--text-dim);padding:.6rem 0;border-bottom:1px solid var(--border-subtle)}
+    .sol-feat:last-child{border:none}
+    .sf-check{color:var(--gold);font-weight:700;flex-shrink:0}
+    @media(max-width:900px){.sol-layout{grid-template-columns:1fr}.sol-layout.rev .sol-text{order:1}.sol-layout.rev .sol-vis{order:2}}
+  </style>
+</head>
+<body>
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-mark">A</div><span class="logo-apex">APEX AI</span><span class="logo-launch">LAUNCH</span><span class="logo-sys">SYSTEMS</span></a>
+    <div class="nav-links">
+      <a href="solutions.html" class="active">Solutions</a><a href="industries.html">Industries</a><a href="enterprise.html">Enterprise</a><a href="ai-infrastructure.html">AI Infrastructure</a>
+      <div class="nav-divider"></div><a href="case-studies.html">Case Studies</a><a href="about.html">About</a>
+      <a href="contact.html" class="nav-cta">Book Consultation</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile" id="mobileMenu">
+    <a href="solutions.html">Solutions</a><a href="industries.html">Industries</a><a href="enterprise.html">Enterprise</a><a href="about.html">About</a><a href="contact.html">Book Consultation</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"><div class="page-hero-grid"></div><div class="page-hero-glow"></div></div>
+  <div class="page-hero-content">
+    <div class="badge"><span class="badge-dot"></span>Our Solutions</div>
+    <h1>Intelligent Systems Built<br/><span class="gold-text">For Real Operations</span></h1>
+    <p>Five core solution areas — each designed to solve a specific enterprise operational challenge at scale.</p>
+  </div>
+</section>
+
+<div class="sol-section" id="enterprise">
+  <div class="sol-layout">
+    <div class="sol-text">
+      <span class="sol-num">01 — CORE SERVICE</span>
+      <h2>Enterprise AI Deployments</h2>
+      <p>Custom operational systems designed and deployed for your organisation — not templates, not dashboards. Built from scratch around your real workflows, your data, and your operational requirements.</p>
+      <p>Every enterprise deployment starts with a deep architecture session. We map your workflows, identify automation opportunities, design the system, build it privately, and hand over a live operational intelligence platform.</p>
+      <ul class="sol-list">
+        <li>Internal AI platforms for operational teams</li>
+        <li>Executive dashboards with real-time intelligence</li>
+        <li>End-to-end workflow automation systems</li>
+        <li>Intelligent client and stakeholder portals</li>
+        <li>Secure private AI environments with full data sovereignty</li>
+      </ul>
+      <a href="contact.html" class="btn btn-gold">Discuss Your Deployment</a>
+    </div>
+    <div class="sol-vis">
+      <div class="card card-gold">
+        <div style="font-size:2.5rem;margin-bottom:1rem">⬡</div>
+        <h3 style="margin-bottom:1.25rem">What's Included</h3>
+        <div class="sol-feat-list">
+          <div class="sol-feat"><span class="sf-check">✓</span> Requirements & Architecture Audit</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Custom System Design & Build</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Private Deployment & Configuration</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Integration With Existing Systems</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Team Onboarding & Training</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Ongoing Support & Optimisation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sol-section bg-dark" id="whitelabel">
+  <div class="sol-layout rev">
+    <div class="sol-vis">
+      <div class="card">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🏷️</div>
+        <h3 style="margin-bottom:1.25rem">Platform Includes</h3>
+        <div class="sol-feat-list">
+          <div class="sol-feat"><span class="sf-check" style="color:var(--gold)">⬡</span> Custom Branding & Domain</div>
+          <div class="sol-feat"><span class="sf-check" style="color:var(--gold)">⬡</span> AI Model Configuration</div>
+          <div class="sol-feat"><span class="sf-check" style="color:var(--gold)">⬡</span> Onboarding & Permissioning</div>
+          <div class="sol-feat"><span class="sf-check" style="color:var(--gold)">⬡</span> Operational Dashboard Suite</div>
+          <div class="sol-feat"><span class="sf-check" style="color:var(--gold)">⬡</span> White-Label Client Portals</div>
+          <div class="sol-feat"><span class="sf-check" style="color:var(--gold)">⬡</span> Revenue-Ready Infrastructure</div>
+        </div>
+      </div>
+    </div>
+    <div class="sol-text">
+      <span class="sol-num">02 — CORE SERVICE</span>
+      <h2>White-Label AI Platforms</h2>
+      <p>For organisations that want to deploy AI-powered services under their own brand — fully private, fully branded, fully yours. Apex AI Launch builds the infrastructure; your organisation owns the experience.</p>
+      <ul class="sol-list">
+        <li>Fully branded AI ecosystems under your name</li>
+        <li>Private client environments per organisation</li>
+        <li>Custom AI configuration per deployment</li>
+        <li>Revenue-generating AI product infrastructure</li>
+      </ul>
+      <a href="contact.html" class="btn btn-gold">Explore White-Label</a>
+    </div>
+  </div>
+</div>
+
+<div class="sol-section" id="automation">
+  <div class="sol-layout">
+    <div class="sol-text">
+      <span class="sol-num">03 — CORE SERVICE</span>
+      <h2>AI Workflow Automation</h2>
+      <p>The operational drag of manual, repetitive processes costs organisations thousands of hours annually. Apex AI Launch designs and deploys AI automation layers that take those processes off your team's plate permanently.</p>
+      <ul class="sol-list">
+        <li>Automated reporting and analytics pipelines</li>
+        <li>Approval workflows with intelligent routing</li>
+        <li>Onboarding automation for clients and staff</li>
+        <li>Document processing, classification and extraction</li>
+        <li>Client communication and follow-up automation</li>
+      </ul>
+      <a href="contact.html" class="btn btn-gold">Automate Your Operations</a>
+    </div>
+    <div class="sol-vis">
+      <div class="card">
+        <div style="font-size:2.5rem;margin-bottom:1rem">⚡</div>
+        <h3 style="margin-bottom:1.25rem">Automation Areas</h3>
+        <div class="sol-feat-list">
+          <div class="sol-feat"><span class="sf-check">✓</span> Reporting & Analytics Pipelines</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Approval & Sign-Off Workflows</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Client & Staff Onboarding</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Document Processing & Routing</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Communication Management</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Compliance Monitoring & Alerts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sol-section bg-dark" id="intelligence">
+  <div class="sol-layout rev">
+    <div class="sol-vis">
+      <div class="card card-gold">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🧠</div>
+        <h3 style="margin-bottom:1.25rem">Intelligence Layers</h3>
+        <div class="sol-feat-list">
+          <div class="sol-feat"><span class="sf-check" style="color:var(--gold)">⬡</span> Workflow Analysis & Mapping</div>
+          <div class="sol-feat"><span class="sf-check" style="color:var(--gold)">⬡</span> Anomaly & Issue Detection</div>
+          <div class="sol-feat"><span class="sf-check" style="color:var(--gold)">⬡</span> AI-Powered Recommendations</div>
+          <div class="sol-feat"><span class="sf-check" style="color:var(--gold)">⬡</span> Organisational Knowledge Base</div>
+          <div class="sol-feat"><span class="sf-check" style="color:var(--gold)">⬡</span> Performance Intelligence</div>
+          <div class="sol-feat"><span class="sf-check" style="color:var(--gold)">⬡</span> Predictive Operational Insights</div>
+        </div>
+      </div>
+    </div>
+    <div class="sol-text">
+      <span class="sol-num">04 — CORE SERVICE</span>
+      <h2>Organisational Intelligence Systems</h2>
+      <p>Most organisations generate enormous amounts of operational data — and do almost nothing with it. Apex AI Launch builds intelligence systems that analyse that data, surface insights, detect issues, and give leadership clarity to make better decisions faster.</p>
+      <ul class="sol-list">
+        <li>AI that analyses workflow performance in real time</li>
+        <li>Proactive issue detection before problems escalate</li>
+        <li>Centralised institutional knowledge infrastructure</li>
+        <li>Decision intelligence for leadership teams</li>
+      </ul>
+      <a href="contact.html" class="btn btn-gold">Build Your Intelligence Layer</a>
+    </div>
+  </div>
+</div>
+
+<div class="sol-section" id="api">
+  <div class="sol-layout">
+    <div class="sol-text">
+      <span class="sol-num">05 — CORE SERVICE</span>
+      <h2>API & Infrastructure Integration</h2>
+      <p>AI systems are only as powerful as the data and tools they're connected to. Apex AI Launch engineers deep integrations between your AI infrastructure and every platform your organisation depends on.</p>
+      <ul class="sol-list">
+        <li>CRM and client management integrations</li>
+        <li>Healthcare system (EMR/EHR) connectivity</li>
+        <li>Finance and accounting platform integration</li>
+        <li>Enterprise operational software connections</li>
+        <li>Custom API development and maintenance</li>
+      </ul>
+      <a href="api-integrations.html" class="btn btn-gold">Explore Integrations</a>
+    </div>
+    <div class="sol-vis">
+      <div class="card">
+        <div style="font-size:2.5rem;margin-bottom:1rem">🔗</div>
+        <h3 style="margin-bottom:1.25rem">Integration Categories</h3>
+        <div class="sol-feat-list">
+          <div class="sol-feat"><span class="sf-check">✓</span> CRM Platforms</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Healthcare Systems (EMR/EHR)</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Finance & Accounting Tools</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Legal Practice Management</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Compliance Platforms</div>
+          <div class="sol-feat"><span class="sf-check">✓</span> Custom Enterprise APIs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="cta-section section">
+  <div class="cta-glow"></div>
+  <div class="container text-center cta-content">
+    <h2 class="cta-title">Which Solution<br/><span class="gold-text">Does Your Organisation Need?</span></h2>
+    <p class="cta-body" style="margin:0 auto 2.5rem">Every deployment starts with a strategy call. Let's identify where AI infrastructure will drive the most impact for your organisation.</p>
+    <div class="cta-actions" style="justify-content:center">
+      <a href="contact.html" class="btn btn-gold btn-lg">Schedule Strategy Call</a>
+      <a href="contact.html#demo" class="btn btn-outline btn-lg">Request Private Demo</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="footer-logo nav-logo" style="margin-bottom:1rem"><div class="logo-mark">A</div><span class="logo-apex">APEX AI</span><span class="logo-launch">LAUNCH</span><span class="logo-sys">SYSTEMS</span></div><p>Private AI infrastructure for modern organisations.</p></div>
+    <div class="footer-col"><h5>Solutions</h5><a href="#enterprise">Enterprise AI</a><a href="#whitelabel">White-Label</a><a href="#automation">Automation</a><a href="#intelligence">Intelligence</a></div>
+    <div class="footer-col"><h5>Industries</h5><a href="industries.html#healthcare">Healthcare</a><a href="industries.html#legal">Legal</a><a href="industries.html">All Industries</a></div>
+    <div class="footer-col"><h5>Company</h5><a href="about.html">About</a><a href="case-studies.html">Case Studies</a><a href="pricing.html">Pricing</a></div>
+    <div class="footer-col"><h5>Platform</h5><a href="security.html">Security</a><a href="api-integrations.html">API</a><a href="enterprise.html">Enterprise</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 Apex AI Launch Systems Ltd.</span><span class="footer-tagline">Private AI Infrastructure For Modern Organisations</span></div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

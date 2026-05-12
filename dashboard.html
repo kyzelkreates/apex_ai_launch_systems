@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="theme-color" content="#020204"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Client Dashboard — Apex AI Launch Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    body{background:var(--dark)}
+    .db-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:1.5rem}
+    .activity-item{display:flex;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--border-subtle)}
+    .activity-item:last-child{border:none}
+    .act-icon{width:36px;height:36px;border-radius:9px;background:var(--glass-gold);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+    .act-title{font-size:.875rem;font-weight:600;color:var(--text)}
+    .act-sub{font-size:.75rem;color:var(--text-dimmer)}
+    .act-time{font-size:.72rem;color:var(--text-dimmer);margin-left:auto;white-space:nowrap}
+    @media(max-width:900px){.db-grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<div class="admin-layout">
+  <div class="admin-sidebar">
+    <div class="admin-sidebar-logo">
+      <a href="index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark" style="width:30px;height:30px;font-size:.85rem">A</div><span class="logo-apex" style="font-size:1rem">APEX AI</span><span class="logo-launch" style="font-size:1rem">LAUNCH</span></a>
+      <div style="font-size:.65rem;color:var(--text-dimmer);margin-top:.5rem;letter-spacing:.1em;text-transform:uppercase">Client Portal</div>
+    </div>
+    <nav class="admin-nav">
+      <div class="admin-nav-section">Overview</div>
+      <div class="admin-nav-item act"><span class="admin-nav-icon">📊</span> Dashboard</div>
+      <div class="admin-nav-item"><span class="admin-nav-icon">⚡</span> Workflows</div>
+      <div class="admin-nav-item"><span class="admin-nav-icon">🤖</span> AI Agents</div>
+      <div class="admin-nav-item"><span class="admin-nav-icon">📈</span> Analytics</div>
+      <div class="admin-nav-section">Operations</div>
+      <div class="admin-nav-item"><span class="admin-nav-icon">📄</span> Documents</div>
+      <div class="admin-nav-item"><span class="admin-nav-icon">✅</span> Approvals</div>
+      <div class="admin-nav-item"><span class="admin-nav-icon">📧</span> Communications</div>
+      <div class="admin-nav-section">Support</div>
+      <a href="contact.html" class="admin-nav-item"><span class="admin-nav-icon">💬</span> Contact Apex AI Launch</a>
+      <a href="index.html" class="admin-nav-item"><span class="admin-nav-icon">🌐</span> Main Website</a>
+    </nav>
+  </div>
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div><div class="admin-page-title">Operational Dashboard</div><div style="font-size:.78rem;color:var(--text-dimmer)">Good morning — your systems are operating at optimal performance.</div></div>
+      <div class="admin-topbar-actions"><div class="badge" style="margin-bottom:0"><span class="badge-dot"></span>All Systems Live</div><div class="admin-avatar">CL</div></div>
+    </div>
+    <div class="db-grid">
+      <div class="kpi-card"><div class="kpi-card-icon">⚡</div><div class="kpi-card-label">Workflows Run Today</div><div class="kpi-card-val gold">247</div><div class="kpi-card-delta up">↑ +18% vs yesterday</div></div>
+      <div class="kpi-card"><div class="kpi-card-icon">🤖</div><div class="kpi-card-label">Active AI Agents</div><div class="kpi-card-val green">8</div><div class="kpi-card-delta up">↑ All operational</div></div>
+      <div class="kpi-card"><div class="kpi-card-icon">⏱️</div><div class="kpi-card-label">Hours Saved This Month</div><div class="kpi-card-val">312</div><div class="kpi-card-delta up">↑ 94% automation rate</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+      <div class="admin-chart-card">
+        <div class="admin-chart-header"><div class="admin-chart-title">Workflow Activity</div></div>
+        <div class="chart-area"><svg class="chart-svg" id="wfChart"></svg></div>
+      </div>
+      <div class="admin-chart-card">
+        <div class="admin-chart-header"><div class="admin-chart-title">Recent Activity</div></div>
+        <div class="activity-item"><div class="act-icon">✅</div><div><div class="act-title">Compliance report generated</div><div class="act-sub">AI Compliance Agent</div></div><span class="act-time">2m ago</span></div>
+        <div class="activity-item"><div class="act-icon">📄</div><div><div class="act-title">12 documents processed</div><div class="act-sub">Document Intelligence AI</div></div><span class="act-time">8m ago</span></div>
+        <div class="activity-item"><div class="act-icon">📧</div><div><div class="act-title">Client follow-ups sent (6)</div><div class="act-sub">Communication AI</div></div><span class="act-time">14m ago</span></div>
+        <div class="activity-item"><div class="act-icon">⚡</div><div><div class="act-title">Approval workflow completed</div><div class="act-sub">Workflow Engine</div></div><span class="act-time">31m ago</span></div>
+        <div class="activity-item"><div class="act-icon">📊</div><div><div class="act-title">Weekly analytics report ready</div><div class="act-sub">Analytics AI</div></div><span class="act-time">1h ago</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="main.js"></script>
+<script>setTimeout(()=>drawLineChart('wfChart',[120,145,138,190,175,220,210,247]),100)</script>
+</body>
+</html>

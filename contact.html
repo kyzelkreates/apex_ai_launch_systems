@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="theme-color" content="#020204"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Contact — Apex AI Launch Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .contact-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;margin-top:4rem}
+    .contact-form-card{background:var(--dark2);border:1px solid var(--border-subtle);border-radius:20px;padding:2.5rem}
+    .contact-form-card h2{margin-bottom:.5rem}
+    .contact-form-card>p{margin-bottom:2rem;font-size:.95rem}
+    .contact-side{display:flex;flex-direction:column;gap:1.25rem}
+    .contact-info-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.75rem}
+    .contact-info-card h4{margin-bottom:.6rem;font-size:1rem}
+    .contact-info-card p{font-size:.875rem}
+    .contact-feature{display:flex;gap:.6rem;margin-top:.75rem;font-size:.82rem;color:var(--text-dim)}
+    .contact-feature::before{content:'✓';color:var(--gold);flex-shrink:0;font-weight:700}
+    .contact-email{color:var(--gold);font-size:.95rem;font-weight:600;word-break:break-all}
+    .form-success{display:none;text-align:center;padding:3rem 1rem}
+    .success-circle{width:70px;height:70px;border-radius:50%;background:rgba(61,214,140,.1);border:2px solid rgba(61,214,140,.3);color:var(--success);font-size:2rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+    @media(max-width:900px){.contact-layout{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-mark">A</div><span class="logo-apex">APEX AI</span><span class="logo-launch">LAUNCH</span><span class="logo-sys">SYSTEMS</span></a>
+    <div class="nav-links">
+      <a href="solutions.html">Solutions</a><a href="industries.html">Industries</a><a href="enterprise.html">Enterprise</a><a href="ai-infrastructure.html">AI Infrastructure</a>
+      <div class="nav-divider"></div><a href="case-studies.html">Case Studies</a><a href="about.html">About</a>
+      <a href="contact.html" class="nav-cta active">Book Consultation</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile" id="mobileMenu">
+    <a href="solutions.html">Solutions</a><a href="industries.html">Industries</a><a href="enterprise.html">Enterprise</a><a href="about.html">About</a><a href="contact.html">Book Consultation</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"><div class="page-hero-grid"></div><div class="page-hero-glow"></div></div>
+  <div class="page-hero-content">
+    <div class="badge"><span class="badge-dot"></span>Get In Touch</div>
+    <h1>Deploy Your<br/><span class="gold-text">AI Infrastructure</span></h1>
+    <p>Every deployment starts with a conversation. Tell us about your organisation and what you need to achieve.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-form-card">
+        <h2>Book A Strategy Call</h2>
+        <p>Complete the form and our team will respond within 24 hours to arrange your private strategy consultation.</p>
+        <form id="contactForm" onsubmit="handleFormSubmit(event)">
+          <div class="form-grid">
+            <div class="field"><label>First Name *</label><input name="firstName" type="text" required placeholder="John"/></div>
+            <div class="field"><label>Last Name *</label><input name="lastName" type="text" required placeholder="Smith"/></div>
+            <div class="field"><label>Work Email *</label><input name="email" type="email" required placeholder="john@company.com"/></div>
+            <div class="field"><label>Phone Number</label><input name="phone" type="tel" placeholder="+44 7700 000000"/></div>
+            <div class="field"><label>Organisation *</label><input name="company" type="text" required placeholder="Organisation name"/></div>
+            <div class="field"><label>Your Role *</label><input name="role" type="text" required placeholder="e.g. CEO, COO, Operations Director"/></div>
+            <div class="field"><label>Industry *</label>
+              <select name="industry" required>
+                <option value="" disabled selected>Select industry</option>
+                <option>Healthcare</option><option>Legal</option><option>Finance</option><option>Compliance</option>
+                <option>Recruitment</option><option>Executive Coaching</option><option>Cybersecurity</option>
+                <option>Private Equity</option><option>Crisis Management</option><option>Luxury Services</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label>Company Size</label>
+              <select name="company_size">
+                <option value="" disabled selected>Select size</option>
+                <option>1–25</option><option>26–100</option><option>101–500</option><option>500+</option>
+              </select>
+            </div>
+            <div class="field"><label>Budget Range</label>
+              <select name="budget_range">
+                <option value="" disabled selected>Select range</option>
+                <option>Under £10K</option><option>£10K–£50K</option><option>£50K–£150K</option><option>£150K+</option><option>Let's Discuss</option>
+              </select>
+            </div>
+            <div class="field"><label>Urgency</label>
+              <select name="urgency">
+                <option value="" disabled selected>Select timeline</option>
+                <option>Immediately</option><option>1–3 Months</option><option>3–6 Months</option><option>Exploring Options</option>
+              </select>
+            </div>
+            <div class="field full"><label>Project Details *</label><textarea name="project_details" required placeholder="Tell us about your operational challenges and what you're hoping to achieve with AI infrastructure..."></textarea></div>
+            <div class="field full">
+              <label>Upload Documents (optional)</label>
+              <div class="upload-area" onclick="document.getElementById('fileUpload').click()">
+                <div class="upload-icon">📎</div>
+                <div class="upload-label">Click to attach brief, NDA, or supporting documents</div>
+                <div class="upload-sub">PDF, DOCX, PPTX — max 10MB</div>
+              </div>
+              <input type="file" id="fileUpload" style="display:none" accept=".pdf,.doc,.docx,.ppt,.pptx"/>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold btn-lg btn-block" style="margin-top:1.5rem">Submit Consultation Request</button>
+          <p style="font-size:.75rem;color:var(--text-dimmer);text-align:center;margin-top:.75rem">All enquiries treated with strict confidentiality. NDA available on request.</p>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div class="success-circle">✓</div>
+          <h3>Enquiry Received</h3>
+          <p>Thank you. A member of the Apex AI Launch team will contact you within 24 hours to arrange your strategy consultation.</p>
+          <a href="index.html" class="btn btn-outline" style="margin-top:1.5rem">Return Home</a>
+        </div>
+      </div>
+      <div class="contact-side" id="demo">
+        <div class="contact-info-card card-gold">
+          <h4>⬡ Strategy Consultation</h4>
+          <p>A focused 45-minute session to understand your operational challenges and explore AI infrastructure solutions.</p>
+          <div class="contact-feature">Operational workflow analysis</div>
+          <div class="contact-feature">AI readiness assessment</div>
+          <div class="contact-feature">Custom architecture discussion</div>
+          <div class="contact-feature">Personalised recommendations</div>
+        </div>
+        <div class="contact-info-card">
+          <h4>◈ Private Demo</h4>
+          <p>Live demonstration of Apex AI Launch operational AI — tailored to your industry and use case.</p>
+          <div class="contact-feature">Industry-specific walkthrough</div>
+          <div class="contact-feature">Live system demonstration</div>
+          <div class="contact-feature">Technical Q&A</div>
+          <div class="contact-feature">Custom deployment roadmap</div>
+        </div>
+        <div class="contact-info-card">
+          <h4>🔒 Confidentiality</h4>
+          <p>All conversations are treated with strict confidentiality. NDAs available for all enterprise enquiries.</p>
+          <div class="contact-feature">NDA available on request</div>
+          <div class="contact-feature">Secure communications</div>
+          <div class="contact-feature">No data sharing</div>
+        </div>
+        <div class="contact-info-card">
+          <h4>Enterprise Direct</h4>
+          <p style="margin-bottom:.75rem;font-size:.875rem">For urgent enterprise enquiries:</p>
+          <a class="contact-email" href="mailto:enterprise@apexlaunch.systems">enterprise@apexlaunch.systems</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section section">
+  <div class="cta-glow"></div>
+  <div class="container text-center cta-content">
+    <h2 class="cta-title">Not Ready To Talk Yet?<br/><span class="gold-text">Take Our AI Assessment</span></h2>
+    <p class="cta-body" style="margin:0 auto 2rem">Our 10-question intelligence portal will analyse your organisation and generate a personalised AI infrastructure roadmap.</p>
+    <div class="cta-actions" style="justify-content:center">
+      <button class="btn btn-gold btn-lg" onclick="openOnboarding()">Begin Intelligence Assessment →</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="footer-logo nav-logo" style="margin-bottom:1rem"><div class="logo-mark">A</div><span class="logo-apex">APEX AI</span><span class="logo-launch">LAUNCH</span><span class="logo-sys">SYSTEMS</span></div><p>Private AI infrastructure for modern organisations.</p></div>
+    <div class="footer-col"><h5>Solutions</h5><a href="solutions.html">AI Platforms</a><a href="solutions.html#whitelabel">White-Label AI</a><a href="enterprise.html">Enterprise</a></div>
+    <div class="footer-col"><h5>Industries</h5><a href="industries.html#healthcare">Healthcare</a><a href="industries.html#legal">Legal</a><a href="industries.html">All Industries</a></div>
+    <div class="footer-col"><h5>Company</h5><a href="about.html">About</a><a href="case-studies.html">Case Studies</a><a href="pricing.html">Pricing</a></div>
+    <div class="footer-col"><h5>Platform</h5><a href="security.html">Security</a><a href="api-integrations.html">API</a><a href="admin-login.html">Admin</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 Apex AI Launch Systems Ltd.</span><span class="footer-tagline">Private AI Infrastructure For Modern Organisations</span></div>
+</footer>
+
+<!-- Onboarding Modal (shared) -->
+<div class="modal-overlay" id="onboardingModal">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-header"><div class="modal-logo"><div class="logo-mark" style="width:28px;height:28px;font-size:.8rem">A</div><span class="modal-title">Apex AI Launch Intelligence Portal</span></div><div class="modal-close" id="modalClose">✕</div></div>
+      <div class="modal-step-label" id="modalStepLabel">Step 1 of 10</div>
+      <div class="modal-progress"><div class="modal-progress-fill" id="modalProgress" style="width:10%"></div></div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer"><button class="btn btn-ghost btn-sm modal-back" id="modalBack" style="display:none">← Back</button><button class="btn btn-gold modal-next btn-block" id="modalNext">Continue →</button><div class="modal-ai-hint" id="modalAiHint"></div></div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

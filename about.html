@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="theme-color" content="#020204"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>About — Apex AI Launch Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .story-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:4rem}
+    .story-body p{color:var(--text-dim);margin-bottom:1.25rem;font-size:1rem;line-height:1.85}
+    .story-body .gold-quote{font-size:1.15rem;color:var(--gold-light);font-style:italic;border-left:3px solid var(--gold);padding-left:1.25rem;margin:1.75rem 0}
+    .timeline{display:flex;flex-direction:column;gap:0}
+    .tl-item{display:flex;gap:1.5rem;padding-bottom:2.5rem;position:relative}
+    .tl-item::before{content:'';position:absolute;left:36px;top:28px;bottom:0;width:1px;background:var(--border-dim)}
+    .tl-item:last-child::before{display:none}
+    .tl-year-wrap{text-align:center;flex-shrink:0;width:72px}
+    .tl-year{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:.8rem;color:var(--text-dimmer);display:block}
+    .tl-dot{width:12px;height:12px;border-radius:50%;background:var(--border-dim);margin:6px auto 0;border:2px solid var(--dark2)}
+    .tl-item.gold .tl-year{color:var(--gold)}
+    .tl-item.gold .tl-dot{background:var(--gold);box-shadow:0 0 12px rgba(201,168,76,.4)}
+    .tl-content h4{color:var(--text);margin-bottom:.35rem;font-size:1rem}
+    .tl-content p{font-size:.875rem}
+    .numbers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+    .number-card{text-align:center}
+    .big-num{font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:800;color:var(--gold);line-height:1;margin-bottom:.4rem}
+    .big-num-label{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:.6rem}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
+    .not-list,.is-list{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem}
+    .list-item{display:flex;gap:1rem;align-items:flex-start;padding:1rem;border-radius:10px;border:1px solid var(--border-subtle)}
+    .list-item.neg{border-color:transparent}
+    .li-icon{flex-shrink:0;font-size:1rem;margin-top:2px}
+    .li-body h4{color:var(--text);margin-bottom:.25rem;font-size:.9rem}
+    .li-body p{font-size:.82rem}
+    @media(max-width:900px){.story-layout,.two-col{grid-template-columns:1fr}.numbers-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="logo-mark">A</div><span class="logo-apex">APEX AI</span><span class="logo-launch">LAUNCH</span><span class="logo-sys">SYSTEMS</span></a>
+    <div class="nav-links">
+      <a href="solutions.html">Solutions</a><a href="industries.html">Industries</a><a href="enterprise.html">Enterprise</a><a href="ai-infrastructure.html">AI Infrastructure</a>
+      <div class="nav-divider"></div><a href="case-studies.html">Case Studies</a><a href="about.html" class="active">About</a>
+      <a href="contact.html" class="nav-cta">Book Consultation</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-mobile" id="mobileMenu">
+    <a href="solutions.html">Solutions</a><a href="industries.html">Industries</a><a href="enterprise.html">Enterprise</a><a href="about.html">About</a><a href="contact.html">Book Consultation</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"><div class="page-hero-grid"></div><div class="page-hero-glow"></div></div>
+  <div class="page-hero-content">
+    <div class="badge"><span class="badge-dot"></span>Our Story</div>
+    <h1>We Didn't Build A Product.<br/><span class="gold-text">We Built An Infrastructure.</span></h1>
+    <p>Five years. Over 50,000 hours. One obsession: giving intelligent organisations the operational systems they were never handed.</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section">
+  <div class="container">
+    <div class="story-layout">
+      <div class="story-body">
+        <div class="section-eyebrow">The Origin</div>
+        <h2 class="section-title">Why Apex AI Launch Exists</h2>
+        <p>It started with a question that wouldn't go away.</p>
+        <div class="gold-quote">"Why are some of the most intelligent, high-performing organisations in the world still running on spreadsheets, disconnected systems, and manual processes?"</p></div>
+        <p>Healthcare networks losing hundreds of hours weekly to administrative bottlenecks. Law firms drowning in document workflows that should have been automated years ago. Finance teams building reports by hand. Compliance departments permanently firefighting instead of governing.</p>
+        <p>The problem wasn't lack of talent, ambition, or resources. It was infrastructure. The systems these organisations ran on were never designed for the speed, complexity, or intelligence that modern operations demand.</p>
+        <p>That was the gap. And Apex AI Launch was built to close it — permanently.</p>
+        <p>Not with another SaaS tool. Not with a chatbot. With real, private AI operational infrastructure — built around how organisations actually function, secured to enterprise standards, and designed to transform operations from the inside out.</p>
+        <p>Five years of research, development, and live enterprise deployments later — Apex AI Launch is ready. And the organisations that deploy it don't go back.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year-wrap"><span class="tl-year">Year 1</span><div class="tl-dot"></div></div>
+          <div class="tl-content"><h4>The Problem</h4><p>Deep research into operational failures across healthcare, legal, and finance. Thousands of hours mapping where intelligent organisations broke down — and why.</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year-wrap"><span class="tl-year">Year 2</span><div class="tl-dot"></div></div>
+          <div class="tl-content"><h4>The Architecture</h4><p>Building the foundational framework — a private AI operational platform capable of adapting to any organisation's real-world workflow requirements.</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year-wrap"><span class="tl-year">Year 3</span><div class="tl-dot"></div></div>
+          <div class="tl-content"><h4>First Deployments</h4><p>First enterprise deployments across radically different operational environments. Proving the concept at scale. Learning what works — and what doesn't — in the real world.</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year-wrap"><span class="tl-year">Year 4</span><div class="tl-dot"></div></div>
+          <div class="tl-content"><h4>Refinement At Scale</h4><p>Tens of thousands of hours refining systems across live organisational environments. Building reliability, security, and scalability into the core architecture.</p></div>
+        </div>
+        <div class="tl-item gold">
+          <div class="tl-year-wrap"><span class="tl-year">Year 5</span><div class="tl-dot"></div></div>
+          <div class="tl-content"><h4>Apex AI Launch Systems</h4><p>The platform, the methodology, and the team fully mature. Apex AI Launch officially launches as the private AI infrastructure partner for modern organisations.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="section bg-dark">
+  <div class="container text-center">
+    <div class="section-eyebrow">By The Numbers</div>
+    <h2 class="section-title">Five Years In The Making</h2>
+    <div class="numbers-grid">
+      <div class="card number-card"><div class="big-num">5</div><div class="big-num-label">Years Development</div><p style="font-size:.82rem">Half a decade of focused research before public launch.</p></div>
+      <div class="card number-card"><div class="big-num">50K+</div><div class="big-num-label">Hours Invested</div><p style="font-size:.82rem">Engineering, design, testing and operational analysis.</p></div>
+      <div class="card number-card"><div class="big-num">10+</div><div class="big-num-label">Industries Mapped</div><p style="font-size:.82rem">Deep operational research across every major sector.</p></div>
+      <div class="card number-card"><div class="big-num">500+</div><div class="big-num-label">Workflows Built</div><p style="font-size:.82rem">Real-world operational processes rebuilt as intelligent systems.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="section">
+  <div class="container text-center container-md">
+    <div class="section-eyebrow">Mission</div>
+    <h2 class="section-title">Modernising Organisational Operations<br/><span class="gold-text">Through Intelligent AI Infrastructure</span></h2>
+    <p class="section-body" style="margin:0 auto;font-size:1.05rem">We exist to give organisations the operational infrastructure they were never handed — systems that match the intelligence, ambition, and pace of the people running them. Not off-the-shelf tools. Not basic automations. Real, private AI operational ecosystems built around how your organisation actually works.</p>
+  </div>
+</section>
+
+<!-- WHAT WE ARE / AREN'T -->
+<section class="section bg-dark">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <div class="section-eyebrow">Clarity</div>
+        <h2 class="section-title">What We're Not</h2>
+        <div class="not-list">
+          <div class="list-item neg"><div class="li-icon" style="color:var(--text-dimmer)">✕</div><div class="li-body"><h4>Not A Web Agency</h4><p>We don't build websites, landing pages, or marketing products.</p></div></div>
+          <div class="list-item neg"><div class="li-icon" style="color:var(--text-dimmer)">✕</div><div class="li-body"><h4>Not A Chatbot Builder</h4><p>AI that talks is not the same as AI that operates. We build infrastructure, not interfaces.</p></div></div>
+          <div class="list-item neg"><div class="li-icon" style="color:var(--text-dimmer)">✕</div><div class="li-body"><h4>Not Generic SaaS</h4><p>One-size-fits-all products don't fit enterprise operations. Everything we build is specific to you.</p></div></div>
+          <div class="list-item neg"><div class="li-icon" style="color:var(--text-dimmer)">✕</div><div class="li-body"><h4>Not A Freelancer</h4><p>Apex AI Launch is an infrastructure partner built for long-term operational relationships.</p></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-eyebrow">Identity</div>
+        <h2 class="section-title">What We Are</h2>
+        <div class="is-list">
+          <div class="list-item card-gold"><div class="li-icon" style="color:var(--gold)">⬡</div><div class="li-body"><h4>Private AI Infrastructure Partner</h4><p>We design, deploy and manage intelligent operational systems for organisations that require more.</p></div></div>
+          <div class="list-item card-gold"><div class="li-icon" style="color:var(--gold)">⬡</div><div class="li-body"><h4>Operational Intelligence Specialists</h4><p>We understand how enterprises run — and where AI fundamentally improves how they operate.</p></div></div>
+          <div class="list-item card-gold"><div class="li-icon" style="color:var(--gold)">⬡</div><div class="li-body"><h4>Long-Term Infrastructure Partners</h4><p>We don't disappear after deployment. We stay, optimise, and scale with your organisation.</p></div></div>
+          <div class="list-item card-gold"><div class="li-icon" style="color:var(--gold)">⬡</div><div class="li-body"><h4>Enterprise-Grade From Day One</h4><p>Security, compliance, scalability — built into every system from the first line of architecture.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section section">
+  <div class="cta-glow"></div>
+  <div class="container text-center cta-content">
+    <h2 class="cta-title">Ready To Build Your<br/><span class="gold-text">Operational Future?</span></h2>
+    <p class="cta-body" style="margin:0 auto 2.5rem">Let's talk about what your organisation needs and how we build it.</p>
+    <div class="cta-actions" style="justify-content:center">
+      <a href="contact.html" class="btn btn-gold btn-lg">Schedule Consultation</a>
+      <a href="contact.html#demo" class="btn btn-outline btn-lg">Request Demo</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="footer-logo nav-logo" style="margin-bottom:1rem"><div class="logo-mark">A</div><span class="logo-apex">APEX AI</span><span class="logo-launch">LAUNCH</span><span class="logo-sys">SYSTEMS</span></div><p>Private AI infrastructure for modern organisations.</p></div>
+    <div class="footer-col"><h5>Solutions</h5><a href="solutions.html">AI Platforms</a><a href="solutions.html#whitelabel">White-Label</a><a href="enterprise.html">Enterprise</a></div>
+    <div class="footer-col"><h5>Industries</h5><a href="industries.html#healthcare">Healthcare</a><a href="industries.html#legal">Legal</a><a href="industries.html">All Industries</a></div>
+    <div class="footer-col"><h5>Company</h5><a href="about.html">About</a><a href="case-studies.html">Case Studies</a><a href="investor.html">Investors</a></div>
+    <div class="footer-col"><h5>Platform</h5><a href="security.html">Security</a><a href="api-integrations.html">API</a><a href="pricing.html">Pricing</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 Apex AI Launch Systems Ltd.</span><span class="footer-tagline">Private AI Infrastructure For Modern Organisations</span></div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
